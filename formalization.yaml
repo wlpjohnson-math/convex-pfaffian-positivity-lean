@@ -8,9 +8,11 @@ project:
     matrices with entries f(x_j - x_i), where x_1 < ... < x_n are points on the line and f is
     positive, nonincreasing and convex. For even n it proves the Pfaffian diameter bound
     Pf >= f(x_n - x_1)^(n/2) > 0 and the stronger rainbow bound, together with the underlying
-    interval decomposition, twin-rows lemma and coefficientwise positivity. Weaker or partial
-    forms of the optimality of the rainbow bound, of two auxiliary inequalities and of the
-    Albouy-Moeckel corollary are included. The Albouy-Moeckel conjecture itself is not formalized.
+    interval decomposition, twin-rows lemma and coefficientwise positivity. It also proves the
+    singly and doubly bordered Pfaffian corollaries, the identities expressing powers of two-forms
+    as Pfaffians, the Albouy-Moeckel normalizations and corollary, and the Albouy-Moeckel
+    conjecture for collinear central configurations in its nonvanishing form. Weaker or partial
+    forms of the optimality of the rainbow bound and of two auxiliary inequalities are included.
   authors:
     - "William Johnson"
   license: "Apache-2.0"
@@ -38,7 +40,7 @@ sources:
     type: "article"
     location: "Celestial Mechanics and Dynamical Astronomy 77 (2000), no. 2"
     relationship: "background"
-    note: "Source of the nonvanishing conjecture to which the paper applies its results. The conjecture is not formalized here."
+    note: "Source of the functions (eq. (10)) and of the nonvanishing conjecture. The conjecture is formalized here in its nonvanishing form, with the proof following the paper above, not this article. Their consequence dim S(x) = 2 follows from their Theorem 1, which is not formalized."
 
 related_formalizations: []
 
@@ -47,15 +49,17 @@ status:
     Formalized: the Pfaffian Diameter Bound (Theorem 3.5), the Rainbow Bound (Theorem 1.1),
     Interval Decomposition (Lemma 2.1), Twin Rows (Lemma 3.1, in greater generality), Coefficient
     Positivity (Theorem 3.2), and Nonnegativity of Interval Coefficients (Lemma 3.4) except the
-    conjunct f(x_n - x_1) > 0. Partial: Alternating Prefix Sums (Lemma 4.1), only the real
-    inequality Z_q(A) >= 0; Endpoint Inequality (Proposition 4.2), only the real inequality for
+    conjunct f(x_n - x_1) > 0; the Singly and Doubly Bordered Pfaffian corollaries (5.1, 5.2);
+    the two-form/Pfaffian identities; the Albouy-Moeckel functions of eq. (10), their
+    normalizations and Corollary 5.3; and the Albouy-Moeckel conjecture (nonvanishing of K_n,
+    K_n^{xL} and K_n^L on all nonsingular configurations). Partial: Alternating Prefix Sums
+    (Lemma 4.1), only the real inequality Z_q(A) >= 0; Endpoint Inequality (Proposition 4.2), only the real inequality for
     S = [n]; Optimality of the Rainbow Bound (Theorem 1.2), only that the product over a
     non-rainbow matching is not a universal lower bound (the paper proves the infimum of the
-    ratio is 0), by a different construction; Albouy-Moeckel corollary (Corollary 5.3), only
-    positivity of the ordinary even-order Pfaffian for f(r) = r^(-2). Not formalized: the singly
-    and doubly bordered Pfaffian corollaries (5.1, 5.2), the Albouy-Moeckel normalizations, and
-    the Affine Kernel Pfaffian and Constant Outer Layer lemmas (6.1, 6.2). The Albouy-Moeckel
-    conjecture itself is not formalized.
+    ratio is 0), by a different construction. Not formalized: the Affine Kernel Pfaffian and
+    Constant Outer Layer lemmas (6.1, 6.2), the omitted parts of the partial results, and the
+    consequence dim S(x) = 2, which rests on Albouy and Moeckel's Theorem 1 (cited, not
+    formalized).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -80,11 +84,22 @@ automation:
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "n/a"
+    - method: "agent"
+      models: ["Claude Opus 5.6", "Claude Sonnet 5.6", "Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: "Stage M8 (bordered Pfaffians, two-form identities, Albouy-Moeckel): Claude Opus 5.6 wrote the statements and Claude Sonnet 5.6 the proofs, both in Claude Code; a coordinating Claude Opus 5.5 agent reviewed the statement and proof gates."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Statements were written with sorry and passed a gate before proofs were written."
   spend_usd: "not tracked"
   notes: >-
-    The Lean code was written by AI agents. The author reviewed the definitions and theorem
-    statements frozen in PfaffianLean/Spec.lean against the paper before their proofs were
-    written; proofs are checked by Lean. Internal helper lemmas were not part of that review.
+    The Lean code was written by AI agents. For the stages before M8, the author reviewed the
+    definitions and theorem statements frozen in PfaffianLean/Spec.lean against the paper before
+    their proofs were written. The stage M8 statements were gate-reviewed by an AI agent and have
+    not yet had the author's review. Proofs are checked by Lean. Internal helper lemmas were not
+    part of any statement review.
 
 fidelity:
   divergences: >-
@@ -93,20 +108,29 @@ fidelity:
     read. The Diameter and Rainbow Bounds also cover n = 0. Twin Rows is more general than the
     paper's. Nonnegativity of Interval Coefficients assumes only f >= 0 and omits the conjunct
     f(x_n - x_1) > 0. Lemma 4.1 and Proposition 4.2 are proved only as real inequalities,
-    Proposition 4.2 only for S = [n]. Theorem 1.2 and Corollary 5.3 are proved only in weaker
-    forms. The paper's A_n(a(A)) = A clause of Lemma 2.1 is not stated as a matrix identity. The
-    proofs of prefix-sum nonnegativity and of the weak optimality statement differ from the
-    paper's. Details are in docs/PaperCorrespondence.md.
+    Proposition 4.2 only for S = [n]. Theorem 1.2 is proved only in a weaker form. The paper's
+    A_n(a(A)) = A clause of Lemma 2.1 is not stated as a matrix identity. Corollary 5.1 holds for
+    every odd n, including n = 1 (the paper assumes n >= 3). The kernel form of Corollary 5.2
+    includes the explicit lower bound, and its lower bound on each layer is proved by a different
+    route (a two-point weighted extension, monotonicity in the interval coefficients and a limit,
+    with no coefficient extraction). The Albouy-Moeckel normalizations assume the ordering
+    x_1 < ... < x_n explicitly, which the paper leaves implicit there. The passage from ordered to
+    arbitrary collision-free configurations, by sorting and the sign of the permutation, is also
+    implicit in the paper and is proved here. The conjecture is stated for functions defined in
+    Lean from Albouy and Moeckel's eq. (10). The proofs of prefix-sum nonnegativity and of the
+    weak optimality statement differ from the paper's. Details are in docs/PaperCorrespondence.md.
 
 review:
   status: "self-assessed"
   reviewers:
     - "William Johnson"
   notes: >-
-    The author reviewed the statements and definitions in PfaffianLean/Spec.lean against the
-    paper. The restatements in Challenge.lean and the statement of the alternating prefix sum
-    inequality (with its definition prefixSum, which is not in Spec.lean) were added afterwards
-    and have not yet had that review. No independent peer review of the formalization.
+    The author reviewed the statements and definitions of the stages before M8 in
+    PfaffianLean/Spec.lean against the paper. The stage M8 statements and definitions in
+    Spec.lean and Challenge.lean (bordered Pfaffians, two-form identities, Albouy-Moeckel) have
+    not yet had the author's review. Neither have the other restatements in Challenge.lean, nor
+    the statement of the alternating prefix sum inequality with its definition prefixSum (pinned
+    in Spec.lean only since M8). No independent peer review of the formalization.
 
 alignment:
   namespace: "ConvexPfaffian"
@@ -191,11 +215,11 @@ alignment:
       module: "Solution"
       status: "partial"
       note: "Real inequality for S = [n] only."
-    - source: "Corollary 5.3 (Albouy-Moeckel)"
+    - source: "Corollary 5.3 (positivity of the ordinary Pfaffian)"
       lean: "ConvexPfaffian.albouy_moeckel_even_pos"
       module: "Solution"
-      status: "partial"
-      note: "Ordinary even-order Pfaffian only; the conjecture is not formalized."
+      status: "proved"
+      note: "Supporting statement: Pf A_f(x) > 0 for f(r) = r^(-2), even n."
     - source: "Theorem 1.2 (the rainbow is a perfect matching)"
       lean: "ConvexPfaffian.rainbow_mem_perfectMatchings"
       module: "Solution"
@@ -206,5 +230,145 @@ alignment:
       module: "Solution"
       status: "partial"
       note: "Weaker: the ratio is below 1 for some f and x, not infimum 0."
+    - source: "Corollary 5.1 (border expansion Pf = Z_{n+1})"
+      lean: "ConvexPfaffian.pfaffian_singleBorder_eq_prefixSum"
+      module: "Solution"
+      status: "proved"
+      note: "Holds for every n."
+    - source: "Corollary 5.1 (Singly Bordered Pfaffian, additive form)"
+      lean: "ConvexPfaffian.additive_single_border_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Every odd n, including n = 1."
+    - source: "Corollary 5.1 (kernel form)"
+      lean: "ConvexPfaffian.convex_single_border_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Assumes x_1 < ... < x_n explicitly."
+    - source: "Corollary 5.2 (Doubly Bordered Pfaffian, additive form)"
+      lean: "ConvexPfaffian.additive_double_border_bound"
+      module: "Solution"
+      status: "proved"
+      note: "n >= 2 even. The layer lower bound is proved by a different route."
+    - source: "Corollary 5.2 (kernel form)"
+      lean: "ConvexPfaffian.convex_double_border_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Includes the explicit lower bound and its positivity."
+    - source: "Coefficient of e_1 ^ ... ^ e_n (determinant in degree n)"
+      lean: "ConvexPfaffian.topCoeff_ιMulti"
+      module: "Solution"
+      status: "proved"
+      note: "Supporting statement for auditing the definition topCoeff."
+    - source: "Coefficient of e_1 ^ ... ^ e_n (zero in other degrees)"
+      lean: "ConvexPfaffian.topCoeff_ιMulti_of_ne"
+      module: "Solution"
+      status: "proved"
+      note: "Supporting statement."
+    - source: "Coefficient of e_1 ^ ... ^ e_n (normalization)"
+      lean: "ConvexPfaffian.topCoeff_topForm"
+      module: "Solution"
+      status: "proved"
+      note: "Supporting statement."
+    - source: "Two-form identity, n = 2k"
+      lean: "ConvexPfaffian.twoForm_pow"
+      module: "Solution"
+      status: "proved"
+      note: "Powers of a two-form as Pfaffians, over any commutative ring."
+    - source: "Two-form identity, n = 2k + 1, one vector"
+      lean: "ConvexPfaffian.twoForm_pow_mul_ι"
+      module: "Solution"
+      status: "proved"
+      note: "Singly bordered Pfaffian."
+    - source: "Two-form identity, n = 2k + 2, two vectors"
+      lean: "ConvexPfaffian.twoForm_pow_mul_ι_mul_ι"
+      module: "Solution"
+      status: "proved"
+      note: "Doubly bordered Pfaffian, with a minus sign."
+    - source: "Albouy-Moeckel eq. (10), K_n"
+      lean: "ConvexPfaffian.amForm_pow_eq"
+      module: "Solution"
+      status: "proved"
+      note: "Ties the definition amK to eq. (10)."
+    - source: "Albouy-Moeckel eq. (10), K_n^{xL}"
+      lean: "ConvexPfaffian.amForm_pow_mul_x_mul_L_eq"
+      module: "Solution"
+      status: "proved"
+      note: "Ties the definition amKxL to eq. (10)."
+    - source: "Albouy-Moeckel eq. (10), K_n^L"
+      lean: "ConvexPfaffian.amForm_pow_mul_L_eq"
+      module: "Solution"
+      status: "proved"
+      note: "Ties the definition amKL to eq. (10)."
+    - source: "Albouy-Moeckel eq. (10), K_n^x"
+      lean: "ConvexPfaffian.amForm_pow_mul_x_eq"
+      module: "Solution"
+      status: "proved"
+      note: "Ties the definition amKx to eq. (10); K_n^x is not part of the conjecture."
+    - source: "Normalization of K_{2m} (display before Corollary 5.3)"
+      lean: "ConvexPfaffian.amK_eq_pfaffian"
+      module: "Solution"
+      status: "proved"
+      note: "Assumes x_1 < ... < x_n, implicit in the paper."
+    - source: "Normalization of K^L_{2m+1} (display before Corollary 5.3)"
+      lean: "ConvexPfaffian.amKL_eq_pfaffian"
+      module: "Solution"
+      status: "proved"
+      note: "Assumes x_1 < ... < x_n, implicit in the paper."
+    - source: "Normalization of K^{xL}_{2m} (display before Corollary 5.3)"
+      lean: "ConvexPfaffian.amKxL_eq_pfaffian"
+      module: "Solution"
+      status: "proved"
+      note: "n >= 2. Assumes x_1 < ... < x_n, implicit in the paper."
+    - source: "Permutation of the bodies, K_n"
+      lean: "ConvexPfaffian.amK_comp_perm"
+      module: "Solution"
+      status: "proved"
+      note: "Sorting step, implicit in the paper."
+    - source: "Permutation of the bodies, K_n^{xL}"
+      lean: "ConvexPfaffian.amKxL_comp_perm"
+      module: "Solution"
+      status: "proved"
+      note: "Sorting step, implicit in the paper."
+    - source: "Permutation of the bodies, K_n^L"
+      lean: "ConvexPfaffian.amKL_comp_perm"
+      module: "Solution"
+      status: "proved"
+      note: "Sorting step, implicit in the paper."
+    - source: "Corollary 5.3 (sign of K_n)"
+      lean: "ConvexPfaffian.amK_sign_of_strictMono"
+      module: "Solution"
+      status: "proved"
+      note: "Sign (-1)^(n/2) on ordered configurations."
+    - source: "Corollary 5.3 (sign of K_n^L)"
+      lean: "ConvexPfaffian.amKL_sign_of_strictMono"
+      module: "Solution"
+      status: "proved"
+      note: "Sign (-1)^floor(n/2) on ordered configurations."
+    - source: "Corollary 5.3 (sign of K_n^{xL})"
+      lean: "ConvexPfaffian.amKxL_sign_of_strictMono"
+      module: "Solution"
+      status: "proved"
+      note: "Sign (-1)^(n/2) on ordered configurations, n >= 2."
+    - source: "Corollary 5.3 (Albouy-Moeckel, ordered configurations)"
+      lean: "ConvexPfaffian.albouy_moeckel_of_strictMono"
+      module: "Solution"
+      status: "proved"
+      note: "Nonvanishing for x_1 < ... < x_n."
+    - source: "Corollary 5.3 (configurations without collisions)"
+      lean: "ConvexPfaffian.albouy_moeckel_of_injective"
+      module: "Solution"
+      status: "proved"
+      note: "Any order; also covers K_0 and K_1^L."
+    - source: "Albouy-Moeckel nonsingular configurations"
+      lean: "ConvexPfaffian.amNonsingular_iff"
+      module: "Solution"
+      status: "proved"
+      note: "Nonsingular means n >= 2 and no collisions."
+    - source: "Albouy-Moeckel conjecture (Corollary 5.3, second sentence)"
+      lean: "ConvexPfaffian.albouy_moeckel_conjecture"
+      module: "Solution"
+      status: "proved"
+      note: "Nonvanishing form; dim S(x) = 2 (their Theorem 1) is not formalized."
 
 acknowledgements: "Lean 4 and Mathlib; Claude Code (Anthropic)."

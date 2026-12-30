@@ -81,9 +81,9 @@ Two partial results deserve emphasis:
 - **Optimality.** The paper proves that for every perfect matching `M` other than the rainbow, the
   infimum of `Pf A_f(x) / ∏_M f(x_j − x_i)` over `f` and `x` is `0`. Lean proves only that the
   ratio is `< 1` for some `f` and `x`: the product over `M` is not a universal lower bound.
-- **Albouy–Moeckel.** `albouy_moeckel_pos` proves `Pf A_f(x) > 0` for `f(r) = r^{−2}`. The
-  bordered Pfaffians and the relation to Albouy and Moeckel's normalization are stated, but not yet
-  with proofs.
+- **Albouy–Moeckel.** The conjecture is proved in its nonvanishing form
+  (`albouy_moeckel_conjecture`), for functions defined from Albouy and Moeckel's equation (10).
+  Their consequence `dim S(x) = 2` follows from their Theorem 1, which is not formalized.
 
 The full table, result-by-result explanations, exact statements and the Lean lemmas that are not
 results of the paper are in [docs/PaperCorrespondence.md](docs/PaperCorrespondence.md).
@@ -127,12 +127,13 @@ reproducibility are covered in [docs/Auditing.md](docs/Auditing.md).
 
 For the [Palomar](https://palomar-registry.org/) registry, [`Challenge.lean`](Challenge.lean)
 restates the definitions and the formalized and partially formalized results using only Mathlib,
-with `sorry` proofs; partial and weaker forms are marked in the docstrings. The stage-M8 results
-(bordered Pfaffians, Albouy–Moeckel) are not in these files yet.
+with `sorry` proofs; partial and weaker forms are marked in the docstrings. This includes the
+bordered Pfaffians, the two-form identities and the Albouy–Moeckel conjecture.
 [`Solution.lean`](Solution.lean) proves the same declarations (namespace `ConvexPfaffian`) from
 this library. [`comparator.json`](comparator.json) lists the compared theorems and permitted axioms,
 and [`formalization.yaml`](formalization.yaml) records scope and provenance. These files were
-prepared with Claude Sonnet 5.6, after the statement review of `Spec.lean` described below.
+prepared with Claude Sonnet 5.6. The statement review by the author described below predates
+them; the M8 statements have not yet had that review.
 
 ## Building
 
@@ -172,10 +173,13 @@ CI builds the project on every push and pull request. Sanity tests are in
 
 ## Authorship
 
-The Lean code was written by Claude Opus 5.5 (Anthropic), working in Claude Code from a written
-excerpt of an early draft of the paper's proofs. The author reviewed the definitions and theorem
-statements frozen in `Spec.lean` against the paper before their proofs were written; the proofs
-are checked by Lean. Internal helper lemmas were not part of that review. See
+The Lean code was written by AI agents (Anthropic) working in Claude Code. Claude Opus 5.5 wrote
+the stages before M8, from a written excerpt of an early draft of the paper's proofs; the author
+reviewed their definitions and theorem statements, frozen in `Spec.lean`, against the paper before
+the proofs were written. For stage M8 (bordered Pfaffians, two-form identities, Albouy–Moeckel),
+Claude Opus 5.6 wrote the statements and Claude Sonnet 5.6 the proofs, with the gates reviewed by
+a coordinating Claude Opus 5.5 agent; the author has not yet reviewed these statements. Proofs are
+checked by Lean. Internal helper lemmas were not part of any statement review. See
 [How this formalization was produced](docs/Auditing.md#how-this-formalization-was-produced).
 
 ## License

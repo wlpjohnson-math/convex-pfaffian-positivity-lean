@@ -51,6 +51,12 @@ review; the ones that matter for the comparison with the paper are marked † in
 The stages are visible in the commit history: each has a "statement gate" commit, which adds its
 statements to `Spec.lean`, and a "proof gate" commit, which enables its axiom guards.
 
+Stage M8 (the bordered Pfaffians, the two-form identities and the Albouy–Moeckel conjecture) was
+produced differently. Its statements were written by Claude Opus 5.6 and its proofs by Claude
+Sonnet 5.6, in Claude Code, from the posted version of the paper and Albouy and Moeckel's
+article. A coordinating Claude Opus 5.5 agent reviewed the statement gate before the proofs were
+written. The author has not yet reviewed the M8 statements in `Spec.lean`.
+
 Two arguments were devised during formalization rather than taken from the draft: the proof that
 the prefix sums of the bordered-Pfaffian cofactors are nonnegative (`prefixSum_nonneg` in
 `Rainbow.lean`, via a one-border family and the limit `h → 0⁺`), a result the draft states without
