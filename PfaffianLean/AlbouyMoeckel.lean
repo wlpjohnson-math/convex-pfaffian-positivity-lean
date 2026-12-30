@@ -149,13 +149,61 @@ theorem amForm_pow_mul_x_eq (φ : ℝ → ℝ) {k : ℕ} (hn : n = 2 * k + 1) (x
 
 /-! ### The normalizations -/
 
+/-- On ordered configurations the Newtonian two-form is minus the two-form of the kernel
+`f(r) = r⁻²`. -/
+theorem amForm_newtonPhi_eq_neg_twoForm (x : ℕ → ℝ) (hx : StrictMonoOn x (Set.Icc 1 n)) :
+    amForm newtonPhi (amConfig n x) = (-1 : ℝ) • twoForm (Matrix.of fun i j : Fin n =>
+      kernel (fun r => r ^ (-2 : ℝ)) x (i.val + 1) (j.val + 1)) := by
+  rw [amForm, twoForm, Finset.smul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Finset.smul_sum]
+  refine Finset.sum_congr rfl fun j hj => ?_
+  rw [smul_smul]
+  congr 1
+  have hij : i.val < j.val := by simpa using hj
+  have hd : 0 < x (j.val + 1) - x (i.val + 1) :=
+    sub_pos.2 (hx ⟨by omega, by omega⟩ ⟨by omega, by omega⟩ (by omega))
+  simp only [newtonPhi, amConfig, kernel, Matrix.of_apply]
+  set d := x (j.val + 1) - x (i.val + 1) with hdd
+  have h1 : x (i.val + 1) - x (j.val + 1) = -d := by rw [hdd]; ring
+  have h2 : (d ^ 2) ^ (-(3 / 2) : ℝ) = d ^ (-3 : ℝ) := by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hd.le]
+    norm_num
+  have h3 : d ^ (-2 : ℝ) = d ^ (-3 : ℝ) * d := by
+    rw [show (-2 : ℝ) = -3 + 1 by norm_num, Real.rpow_add hd, Real.rpow_one]
+  rw [h1, neg_sq, h2, h3]
+  ring
+
+/-- The indices `i ↦ i` of `Fin (m + 1)` fill `[0, m]`. -/
+theorem image_val_univ_eq_Icc (m : ℕ) :
+    (univ : Finset (Fin (m + 1))).image Fin.val = Icc 0 m := by
+  ext k
+  simp only [mem_image, mem_univ, true_and, mem_Icc, Nat.zero_le]
+  exact ⟨fun ⟨i, hi⟩ => by omega, fun hk => ⟨⟨k, by omega⟩, rfl⟩⟩
+
 /-- **Normalization of `K_{2m}`.** For `x_1 < ⋯ < x_n`, `n = 2m` and `f(r) = r⁻²`:
 `K_n(x) = (-1)^m m! Pf(A_f(x))`. -/
 theorem amK_eq_pfaffian (n : ℕ) (hn : Even n) (x : ℕ → ℝ) (hx : StrictMonoOn x (Set.Icc 1 n)) :
     amK newtonPhi (amConfig n x) =
       (-1) ^ (n / 2) * (n / 2).factorial *
         pfaffian (Icc 1 n) (kernel (fun r => r ^ (-2 : ℝ)) x) := by
-  sorry
+  obtain ⟨m, hm⟩ := hn
+  have hm2 : n = 2 * m := by omega
+  have hdiv : n / 2 = m := by omega
+  set B : Matrix (Fin n) (Fin n) ℝ := Matrix.of fun i j =>
+    kernel (fun r => r ^ (-2 : ℝ)) x (i.val + 1) (j.val + 1) with hB
+  have hPf : pfaffian univ B = pfaffian (Icc 1 n) (kernel (fun r => r ^ (-2 : ℝ)) x) := by
+    have hψ : StrictMono fun i : Fin n => i.val + 1 := fun a b h => Nat.succ_lt_succ h
+    have himg : (univ : Finset (Fin n)).image (fun i => i.val + 1) = Icc 1 n := by
+      ext k
+      simp only [mem_image, mem_univ, true_and, mem_Icc]
+      exact ⟨fun ⟨i, hi⟩ => by omega, fun hk => ⟨⟨k - 1, by omega⟩, by simp; omega⟩⟩
+    rw [← himg, pfaffian_image_strictMono hψ]
+    rfl
+  rw [amK, amForm_newtonPhi_eq_neg_twoForm x hx, ← hB, smul_pow, hdiv, twoForm_pow hm2,
+    map_smul, map_smul, topCoeff_topForm, hPf]
+  simp only [smul_eq_mul]
+  ring
 
 /-- **Normalization of `K^L_{2m+1}`.** For `x_1 < ⋯ < x_n`, `n = 2m + 1` and `f(r) = r⁻²`:
 `K_n^L(x) = (-1)^m m! Pf [[0, Lᵀ], [-L, A_f(x)]]`. -/
@@ -163,7 +211,24 @@ theorem amKL_eq_pfaffian (n : ℕ) (hn : Odd n) (x : ℕ → ℝ) (hx : StrictMo
     amKL newtonPhi (amConfig n x) =
       (-1) ^ (n / 2) * (n / 2).factorial *
         pfaffian (Icc 0 n) (singleBorder (fun _ => 1) (kernel (fun r => r ^ (-2 : ℝ)) x)) := by
-  sorry
+  obtain ⟨m, hm⟩ := hn
+  have hdiv : n / 2 = m := by omega
+  set B : Matrix (Fin n) (Fin n) ℝ := Matrix.of fun i j =>
+    kernel (fun r => r ^ (-2 : ℝ)) x (i.val + 1) (j.val + 1) with hB
+  have hPf : pfaffian univ (borderMatrix (amL n) B) =
+      pfaffian (Icc 0 n) (singleBorder (fun _ => 1) (kernel (fun r => r ^ (-2 : ℝ)) x)) := by
+    rw [← image_val_univ_eq_Icc, pfaffian_image_strictMono Fin.val_strictMono]
+    refine pfaffian_congr fun a _ b _ hab => ?_
+    cases b using Fin.cases with
+    | zero => exact absurd hab (Fin.not_lt_zero _)
+    | succ b =>
+      cases a using Fin.cases with
+      | zero => simp [borderMatrix, singleBorder, amL]
+      | succ a => simp [borderMatrix, singleBorder, hB]
+  rw [amKL, amForm_newtonPhi_eq_neg_twoForm x hx, ← hB, smul_pow, hdiv, smul_mul_assoc,
+    twoForm_pow_mul_ι hm, map_smul, map_smul, topCoeff_topForm, hPf]
+  simp only [smul_eq_mul]
+  ring
 
 /-- **Normalization of `K^{xL}_{2m}`.** For `x_1 < ⋯ < x_n`, `n = 2m ≥ 2` and `f(r) = r⁻²`:
 `K_n^{xL}(x) = (-1)^m (m-1)! Pf [[0, 0, xᵀ], [0, 0, Lᵀ], [-x, -L, A_f(x)]]`. -/
@@ -173,42 +238,191 @@ theorem amKxL_eq_pfaffian (n : ℕ) (hn : Even n) (h2 : 2 ≤ n) (x : ℕ → �
       (-1) ^ (n / 2) * (n / 2 - 1).factorial *
         pfaffian (Icc 0 (n + 1))
           (doubleBorder x (fun _ => 1) (kernel (fun r => r ^ (-2 : ℝ)) x)) := by
-  sorry
+  obtain ⟨m, hm⟩ := hn
+  obtain ⟨k, rfl⟩ : ∃ k, m = k + 1 := ⟨m - 1, by omega⟩
+  have hk : n = 2 * k + 2 := by omega
+  have hdiv : n / 2 = k + 1 := by omega
+  set B : Matrix (Fin n) (Fin n) ℝ := Matrix.of fun i j =>
+    kernel (fun r => r ^ (-2 : ℝ)) x (i.val + 1) (j.val + 1) with hB
+  have hPf : pfaffian univ (doubleBorderMatrix (amConfig n x) (amL n) B) =
+      pfaffian (Icc 0 (n + 1))
+        (doubleBorder x (fun _ => 1) (kernel (fun r => r ^ (-2 : ℝ)) x)) := by
+    rw [← image_val_univ_eq_Icc, pfaffian_image_strictMono Fin.val_strictMono]
+    refine pfaffian_congr fun a _ b _ hab => ?_
+    cases b using Fin.cases with
+    | zero => exact absurd hab (Fin.not_lt_zero _)
+    | succ b =>
+      cases a using Fin.cases with
+      | zero =>
+        cases b using Fin.cases with
+        | zero => simp [doubleBorderMatrix, borderMatrix, doubleBorder]
+        | succ b => simp [doubleBorderMatrix, borderMatrix, doubleBorder, amConfig]
+      | succ a =>
+        cases b using Fin.cases with
+        | zero => exact absurd (Fin.succ_lt_succ_iff.1 hab) (Fin.not_lt_zero _)
+        | succ b =>
+          cases a using Fin.cases with
+          | zero => simp [doubleBorderMatrix, borderMatrix, doubleBorder, amL]
+          | succ a => simp [doubleBorderMatrix, borderMatrix, doubleBorder, hB]
+  rw [amKxL, amForm_newtonPhi_eq_neg_twoForm x hx, ← hB, smul_pow, hdiv, Nat.add_sub_cancel,
+    smul_mul_assoc, smul_mul_assoc, twoForm_pow_mul_ι_mul_ι hk, map_smul, map_smul,
+    topCoeff_topForm, hPf]
+  simp only [smul_eq_mul, pow_succ]
+  ring
 
 /-! ### Permuting the bodies -/
+
+/-- Permuting the coordinates of `ℝⁿ` multiplies the top coefficient by the sign of the
+permutation. -/
+theorem topCoeff_map_funLeft (σ : Equiv.Perm (Fin n)) (z : ExteriorAlgebra ℝ (Fin n → ℝ)) :
+    topCoeff ℝ n (ExteriorAlgebra.map (LinearMap.funLeft ℝ ℝ σ) z) =
+      (Equiv.Perm.sign σ : ℝ) * topCoeff ℝ n z := by
+  have h : (topCoeff ℝ n).comp (ExteriorAlgebra.map (LinearMap.funLeft ℝ ℝ σ)).toLinearMap =
+      (Equiv.Perm.sign σ : ℝ) • topCoeff ℝ n := by
+    refine ExteriorAlgebra.lhom_ext fun i => AlternatingMap.ext fun v => ?_
+    simp only [LinearMap.compAlternatingMap_apply, LinearMap.comp_apply, AlgHom.toLinearMap_apply,
+      ExteriorAlgebra.map_apply_ιMulti, LinearMap.smul_apply, smul_eq_mul]
+    by_cases hi : i = n
+    · subst hi
+      rw [topCoeff_ιMulti, topCoeff_ιMulti, ← Matrix.det_permute' σ]
+      rfl
+    · rw [topCoeff_ιMulti_of_ne hi, topCoeff_ιMulti_of_ne hi, mul_zero]
+  exact LinearMap.congr_fun h z
+
+/-- The two-form of a skew-symmetric matrix is half the sum over all ordered pairs. -/
+theorem twoForm_eq_half_sum (M : Matrix (Fin n) (Fin n) ℝ) (hM : ∀ i j, M j i = -M i j) :
+    twoForm M = (2 : ℝ)⁻¹ • ∑ i, ∑ j,
+      M i j • (ExteriorAlgebra.ι ℝ (Pi.single i 1) * ExteriorAlgebra.ι ℝ (Pi.single j 1)) := by
+  set t : Fin n → Fin n → ExteriorAlgebra ℝ (Fin n → ℝ) := fun i j =>
+    M i j • (ExteriorAlgebra.ι ℝ (Pi.single i 1) * ExteriorAlgebra.ι ℝ (Pi.single j 1)) with ht
+  have hsymm : ∀ i j, t j i = t i j := by
+    intro i j
+    have hswap : ExteriorAlgebra.ι ℝ (Pi.single j 1 : Fin n → ℝ) *
+          ExteriorAlgebra.ι ℝ (Pi.single i 1) =
+        -(ExteriorAlgebra.ι ℝ (Pi.single i 1) * ExteriorAlgebra.ι ℝ (Pi.single j 1)) :=
+      eq_neg_of_add_eq_zero_left (ExteriorAlgebra.ι_add_mul_swap _ _)
+    simp only [ht]
+    rw [hM i j, hswap, neg_smul_neg]
+  have hdiag : ∀ i, t i i = 0 := by
+    intro i
+    simp only [ht]
+    rw [ExteriorAlgebra.ι_sq_zero, smul_zero]
+  have hsplit : ∀ i j, t i j = (if i < j then t i j else 0) + if j < i then t j i else 0 := by
+    intro i j
+    rcases lt_trichotomy i j with h | rfl | h
+    · rw [ite_eq_left h, ite_eq_right h.not_gt, add_zero]
+    · rw [hdiag, ite_eq_right (lt_irrefl i), add_zero]
+    · rw [ite_eq_right h.not_gt, ite_eq_left h, zero_add, hsymm]
+  have hup : twoForm M = ∑ i, ∑ j, if i < j then t i j else 0 := by
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [← Finset.sum_filter, Finset.filter_lt_eq_Ioi]
+  have htot : ∑ i, ∑ j, t i j = (2 : ℝ) • twoForm M := by
+    calc ∑ i, ∑ j, t i j
+        = ∑ i, ∑ j, ((if i < j then t i j else 0) + if j < i then t j i else 0) :=
+          Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => hsplit i j
+      _ = (2 : ℝ) • twoForm M := by
+          simp only [Finset.sum_add_distrib]
+          rw [two_smul, hup]
+          congr 1
+          exact Finset.sum_comm
+  rw [htot, smul_smul, inv_mul_cancel₀ (two_ne_zero' ℝ), one_smul]
+
+/-- Permuting the bodies permutes the basis vectors in `α`. -/
+theorem amForm_comp_perm (φ : ℝ → ℝ) (x : Fin n → ℝ) (σ : Equiv.Perm (Fin n)) :
+    amForm φ (x ∘ σ) = ExteriorAlgebra.map (LinearMap.funLeft ℝ ℝ σ) (amForm φ x) := by
+  have hskew : ∀ y : Fin n → ℝ, ∀ i j : Fin n,
+      (Matrix.of fun i j => φ ((y i - y j) ^ 2) * (y i - y j)) j i =
+        -(Matrix.of fun i j => φ ((y i - y j) ^ 2) * (y i - y j)) i j := by
+    intro y i j
+    simp only [Matrix.of_apply]
+    rw [show (y j - y i) ^ 2 = (y i - y j) ^ 2 by ring]
+    ring
+  have hsingle : ∀ i, LinearMap.funLeft ℝ ℝ σ (Pi.single (σ i) 1) = Pi.single i 1 := by
+    intro i
+    ext k
+    simp [LinearMap.funLeft_apply, Pi.single_apply]
+  rw [amForm_eq_twoForm, amForm_eq_twoForm, twoForm_eq_half_sum _ (hskew _),
+    twoForm_eq_half_sum _ (hskew _), map_smul, map_sum]
+  congr 1
+  rw [← Equiv.sum_comp σ (fun i => ExteriorAlgebra.map (LinearMap.funLeft ℝ ℝ σ) _)]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [map_sum, ← Equiv.sum_comp σ (fun j => ExteriorAlgebra.map (LinearMap.funLeft ℝ ℝ σ) _)]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [map_smul, map_mul, ExteriorAlgebra.map_apply_ι, ExteriorAlgebra.map_apply_ι, hsingle,
+    hsingle]
+  rfl
 
 /-- Permuting the bodies multiplies `K_n` by the sign of the permutation. -/
 theorem amK_comp_perm (φ : ℝ → ℝ) (x : Fin n → ℝ) (σ : Equiv.Perm (Fin n)) :
     amK φ (x ∘ σ) = (Equiv.Perm.sign σ : ℝ) * amK φ x := by
-  sorry
+  rw [amK, amK, amForm_comp_perm, ← map_pow, topCoeff_map_funLeft]
 
 /-- Permuting the bodies multiplies `K_n^{xL}` by the sign of the permutation. -/
 theorem amKxL_comp_perm (φ : ℝ → ℝ) (x : Fin n → ℝ) (σ : Equiv.Perm (Fin n)) :
     amKxL φ (x ∘ σ) = (Equiv.Perm.sign σ : ℝ) * amKxL φ x := by
-  sorry
+  rw [amKxL, amKxL, ← topCoeff_map_funLeft]
+  congr 1
+  rw [map_mul, map_mul, map_pow, ← amForm_comp_perm,
+    ExteriorAlgebra.map_apply_ι, ExteriorAlgebra.map_apply_ι]
+  rfl
 
 /-- Permuting the bodies multiplies `K_n^L` by the sign of the permutation. -/
 theorem amKL_comp_perm (φ : ℝ → ℝ) (x : Fin n → ℝ) (σ : Equiv.Perm (Fin n)) :
     amKL φ (x ∘ σ) = (Equiv.Perm.sign σ : ℝ) * amKL φ x := by
-  sorry
+  rw [amKL, amKL, ← topCoeff_map_funLeft]
+  congr 1
+  rw [map_mul, map_pow, ← amForm_comp_perm,
+    ExteriorAlgebra.map_apply_ι]
+  rfl
 
 /-! ### Ordered configurations -/
+
+/-- A strictly increasing configuration is `amConfig` of a sequence increasing on `[n]`. -/
+theorem exists_amConfig_eq {x : Fin n → ℝ} (hx : StrictMono x) :
+    ∃ y : ℕ → ℝ, StrictMonoOn y (Set.Icc 1 n) ∧ amConfig n y = x := by
+  refine ⟨fun k => if h : k - 1 < n then x ⟨k - 1, h⟩ else 0, ?_, ?_⟩
+  · intro a ha b hb hab
+    simp only [Set.mem_Icc] at ha hb
+    have ha' : a - 1 < n := by omega
+    have hb' : b - 1 < n := by omega
+    simp only [dite_eq_left ha', dite_eq_left hb']
+    exact hx (Fin.mk_lt_mk.2 (by omega))
+  · funext i
+    simp [amConfig]
+
+/-- `(-1)^m ((-1)^m a b) = a b`. -/
+theorem neg_one_pow_mul_cancel (m : ℕ) (a b : ℝ) : (-1) ^ m * ((-1) ^ m * a * b) = a * b := by
+  rw [← mul_assoc, ← mul_assoc, ← mul_pow, neg_one_mul, neg_neg, one_pow, one_mul]
 
 /-- For `x_1 < ⋯ < x_n` and even `n = 2m`, `K_n(x)` has the sign `(-1)^m`. (`K_0 = 1`.) -/
 theorem amK_sign_of_strictMono (hn : Even n) {x : Fin n → ℝ} (hx : StrictMono x) :
     0 < (-1) ^ (n / 2) * amK newtonPhi x := by
-  sorry
+  obtain ⟨y, hy, rfl⟩ := exists_amConfig_eq hx
+  rw [amK_eq_pfaffian n hn y hy, neg_one_pow_mul_cancel]
+  exact mul_pos (Nat.cast_pos.2 (Nat.factorial_pos _)) (albouy_moeckel_pos n hn y hy)
 
 /-- For `x_1 < ⋯ < x_n` and odd `n = 2m + 1`, `K_n^L(x)` has the sign `(-1)^m`.
 (`K_1^L = 1`.) -/
 theorem amKL_sign_of_strictMono (hn : Odd n) {x : Fin n → ℝ} (hx : StrictMono x) :
     0 < (-1) ^ (n / 2) * amKL newtonPhi x := by
-  sorry
+  obtain ⟨y, hy, rfl⟩ := exists_amConfig_eq hx
+  rw [amKL_eq_pfaffian n hn y hy, neg_one_pow_mul_cancel]
+  obtain ⟨hge, hpos⟩ := convex_single_border_bound (fun r => r ^ (-2 : ℝ))
+    (fun t ht => Real.rpow_pos_of_pos ht _)
+    (Real.antitoneOn_rpow_Ioi_of_exponent_nonpos (by norm_num))
+    (convexOn_rpow_neg two_pos) n hn y hy
+  exact mul_pos (Nat.cast_pos.2 (Nat.factorial_pos _)) (lt_of_lt_of_le hpos hge)
 
 /-- For `x_1 < ⋯ < x_n` and even `n = 2m ≥ 2`, `K_n^{xL}(x)` has the sign `(-1)^m`. -/
 theorem amKxL_sign_of_strictMono (hn : Even n) (h2 : 2 ≤ n) {x : Fin n → ℝ} (hx : StrictMono x) :
     0 < (-1) ^ (n / 2) * amKxL newtonPhi x := by
-  sorry
+  obtain ⟨y, hy, rfl⟩ := exists_amConfig_eq hx
+  rw [amKxL_eq_pfaffian n hn h2 y hy, neg_one_pow_mul_cancel]
+  obtain ⟨hge, hpos⟩ := convex_double_border_bound (fun r => r ^ (-2 : ℝ))
+    (fun t ht => Real.rpow_pos_of_pos ht _)
+    (Real.antitoneOn_rpow_Ioi_of_exponent_nonpos (by norm_num))
+    (convexOn_rpow_neg two_pos) n hn h2 y hy
+  exact mul_pos (Nat.cast_pos.2 (Nat.factorial_pos _)) (lt_of_lt_of_le hpos hge)
 
 /-- **Albouy–Moeckel, ordered configurations.** For `x_1 < ⋯ < x_n` and the Newtonian law:
 `K_n(x) ≠ 0` for even `n`, `K_n^{xL}(x) ≠ 0` for even `n ≥ 2`, and `K_n^L(x) ≠ 0` for odd `n`. -/
@@ -227,7 +441,13 @@ order, and the Newtonian law: `K_n(x) ≠ 0` for even `n`, `K_n^{xL}(x) ≠ 0` f
 theorem albouy_moeckel_of_injective {x : Fin n → ℝ} (hx : Function.Injective x) :
     (Even n → amK newtonPhi x ≠ 0) ∧ (Even n → 2 ≤ n → amKxL newtonPhi x ≠ 0) ∧
       (Odd n → amKL newtonPhi x ≠ 0) := by
-  sorry
+  have hmono : StrictMono (x ∘ Tuple.sort x) :=
+    (Tuple.monotone_sort x).strictMono_of_injective (hx.comp (Tuple.sort x).injective)
+  obtain ⟨h, hxL, hL⟩ := albouy_moeckel_of_strictMono hmono
+  refine ⟨fun hn h0 => h hn ?_, fun hn h2 h0 => hxL hn h2 ?_, fun hn h0 => hL hn ?_⟩
+  · rw [amK_comp_perm, h0, mul_zero]
+  · rw [amKxL_comp_perm, h0, mul_zero]
+  · rw [amKL_comp_perm, h0, mul_zero]
 
 /-- A nonsingular configuration has at least two bodies. -/
 theorem AMNonsingular.two_le {x : Fin n → ℝ} (hx : AMNonsingular x) : 2 ≤ n := by

@@ -24,13 +24,7 @@ the [README](../README.md).
   in `Spec.lean`. In particular none of them depends on `sorry`, which would add the axiom
   `sorryAx`.
 
-**Exception: stage M8.** The bordered Pfaffians, the two-form identities and the Albouy–Moeckel
-statements have passed only their statement gate. Their proofs in `Bordered.lean`,
-`ExteriorPfaffian.lean` and `AlbouyMoeckel.lean` contain `sorry`, their axiom guards in `Spec.lean`
-are commented out, and a build certifies only that these statements compile. They are marked
-"Statement only" in [PaperCorrespondence.md](PaperCorrespondence.md).
-
-There is no other `sorry` in the proof development, and none in `Solution.lean` (see
+There is no `sorry` in the proof development, and none in `Solution.lean` (see
 [Reproducibility](#reproducibility)); [`Challenge.lean`](../Challenge.lean) has deliberate
 statement-only proofs.
 
@@ -96,7 +90,7 @@ stage M8, `prefixSum`, `singleBorder`, `doubleBorder`, `twoForm`, `topForm`, `to
 
 Each theorem has a `#guard_msgs in #print axioms` guard expecting exactly
 `[propext, Classical.choice, Quot.sound]`. The guards of a stage were enabled at that stage's
-proof gate; all are enabled now except those of stage M8. Since `#print axioms` collects axioms transitively, the guards
+proof gate; all are enabled now. Since `#print axioms` collects axioms transitively, the guards
 also cover every internal lemma a guarded theorem uses.
 
 ### Non-vacuity examples
@@ -212,8 +206,7 @@ runs `leanprover/lean-action` on every push and pull request, and on manual disp
 
 **Further checks.**
 
-- `sorry`: `grep -rnw sorry PfaffianLean/` finds occurrences only in the three stage-M8 files
-  `Bordered.lean`, `ExteriorPfaffian.lean` and `AlbouyMoeckel.lean`.
+- `sorry`: `grep -rnw sorry PfaffianLean/` finds no occurrences.
 - Axioms of any declaration, including internal lemmas not guarded in `Spec.lean`: put
   `import PfaffianLean` and `#print axioms <name>` in a file outside the source tree and run
   `lake env lean <file>`.

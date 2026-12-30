@@ -19,19 +19,16 @@ on, and records exactly which results of the paper are checked and in what form.
 
 - **Formalized:** the Pfaffian Diameter Bound and the Rainbow Bound, together with Interval
   Decomposition, Twin Rows, Coefficient Positivity, and Nonnegativity of Interval Coefficients
-  (except one conjunct; see the table).
+  (except one conjunct; see the table). Also the singly and doubly bordered Pfaffian corollaries,
+  the Albouy–Moeckel normalizations and corollary, and the Albouy–Moeckel conjecture.
 - **Partially formalized:** the Alternating Prefix Sums lemma and the Endpoint Inequality (real
-  inequalities only, not their coefficientwise forms), the Optimality theorem (Lean proves a
-  weaker statement), and the Albouy–Moeckel corollary (only the ordinary even-order Pfaffian).
-- **Statement only (proofs are `sorry`):** the singly and doubly bordered Pfaffian corollaries, the
-  Albouy–Moeckel normalizations, and the Albouy–Moeckel conjecture. **The conjecture is stated in
-  Lean, but its proof is not yet formalized.**
+  inequalities only, not their coefficientwise forms) and the Optimality theorem (Lean proves a
+  weaker statement).
 
-The files `Bordered.lean`, `ExteriorPfaffian.lean` and `AlbouyMoeckel.lean` contain `sorry`, as does
-the statement file `Challenge.lean` (see [Palomar](#palomar)); no other file does. Every result in
-[`PfaffianLean/Spec.lean`](PfaffianLean/Spec.lean) with an enabled axiom guard depends only on the
-axioms `propext`, `Classical.choice` and `Quot.sound`. The guards of the last stage (M8) are not
-enabled yet.
+No file of the library `PfaffianLean/` contains `sorry`; the statement file `Challenge.lean` does, on
+purpose (see [Palomar](#palomar)). Every result in
+[`PfaffianLean/Spec.lean`](PfaffianLean/Spec.lean) has an axiom guard and depends only on the axioms
+`propext`, `Classical.choice` and `Quot.sound`.
 
 ## Main theorem
 
@@ -73,9 +70,9 @@ Numbers refer to the current manuscript draft and may change; the
 | Rainbow Bound (Theorem 1.1) | Formalized | `additive_rainbow_bound`, `convex_rainbow_bound` |
 | Alternating Prefix Sums (Lemma 4.1) | Partial: the real inequality `Z_q(A) ≥ 0` only | `prefixSum_nonneg` |
 | Endpoint Inequality (Proposition 4.2) | Partial: the real inequality for `S = [n]` only | `outer_pair_bound` |
-| Singly and Doubly Bordered Pfaffians (Corollaries 5.1, 5.2) | Statement only | `convex_single_border_bound`, `convex_double_border_bound` |
-| Albouy–Moeckel (Corollary 5.3) | Partial: the ordinary even-order Pfaffian; the rest is Statement only | `albouy_moeckel_pos`; `albouy_moeckel_of_strictMono` |
-| The Albouy–Moeckel conjecture | Statement only | `albouy_moeckel_conjecture` |
+| Singly and Doubly Bordered Pfaffians (Corollaries 5.1, 5.2) | Formalized, more general (every odd `n` in 5.1; explicit lower bound in 5.2) | `convex_single_border_bound`, `convex_double_border_bound` |
+| Albouy–Moeckel (Corollary 5.3) | Formalized via a bridge (`amK_eq_pfaffian` and its companions) | `albouy_moeckel_pos`; `albouy_moeckel_of_strictMono` |
+| The Albouy–Moeckel conjecture | Formalized | `albouy_moeckel_conjecture` |
 | Optimality of the Rainbow Bound (Theorem 1.2) | Partial: a weaker conclusion, by a different construction | `exists_pfaffian_lt_prod_of_ne_rainbow` |
 | Affine Kernel Pfaffian, Constant Outer Layer (Lemmas 6.1, 6.2) | Not formalized | — |
 
@@ -130,7 +127,8 @@ reproducibility are covered in [docs/Auditing.md](docs/Auditing.md).
 
 For the [Palomar](https://palomar-registry.org/) registry, [`Challenge.lean`](Challenge.lean)
 restates the definitions and the formalized and partially formalized results using only Mathlib,
-with `sorry` proofs; partial and weaker forms are marked in the docstrings.
+with `sorry` proofs; partial and weaker forms are marked in the docstrings. The stage-M8 results
+(bordered Pfaffians, Albouy–Moeckel) are not in these files yet.
 [`Solution.lean`](Solution.lean) proves the same declarations (namespace `ConvexPfaffian`) from
 this library. [`comparator.json`](comparator.json) lists the compared theorems and permitted axioms,
 and [`formalization.yaml`](formalization.yaml) records scope and provenance. These files were
@@ -165,9 +163,9 @@ CI builds the project on every push and pull request. Sanity tests are in
 | `PfaffianLean/PowerKernels.lean` | Power kernels `r^(−p)` and the case `p = 2` |
 | `PfaffianLean/Rainbow.lean` | Real forms of Alternating Prefix Sums and the Endpoint Inequality; Rainbow Bound |
 | `PfaffianLean/Sharpness.lean` | The rainbow matching; weak form of the Optimality theorem |
-| `PfaffianLean/Bordered.lean` | Singly and doubly bordered Pfaffians (Statement only) |
-| `PfaffianLean/ExteriorPfaffian.lean` | Coefficient of the top form; powers of two-forms as Pfaffians (the latter Statement only) |
-| `PfaffianLean/AlbouyMoeckel.lean` | The Albouy–Moeckel functions, their normalizations and the conjecture (Statement only) |
+| `PfaffianLean/Bordered.lean` | Singly and doubly bordered Pfaffians |
+| `PfaffianLean/ExteriorPfaffian.lean` | Coefficient of the top form; powers of two-forms as Pfaffians |
+| `PfaffianLean/AlbouyMoeckel.lean` | The Albouy–Moeckel functions, their normalizations and the conjecture |
 | `PfaffianLean/Spec.lean` | Frozen statements, definition guards, axiom guards and non-vacuity examples |
 | `docs/PaperCorrespondence.md` | Theorem-by-theorem correspondence with the manuscript |
 | `docs/Auditing.md` | Provenance, `Spec.lean`, trusted base, signed commits, reproducibility |

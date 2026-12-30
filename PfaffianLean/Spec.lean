@@ -804,123 +804,123 @@ example (n : ℕ) : kernel (fun _ => (1 : ℝ)) (fun k => (k : ℝ)) ∈ additiv
   exact ⟨(convex_kernel_additive (fun _ => 1) (fun _ _ => zero_le_one) (fun _ _ _ _ _ => le_rfl)
     (convexOn_const 1 (convex_Ioi 0)) n _ hx).1, hx⟩
 
-/-! ## M8 axiom guards (to be enabled at the M8 proof gate) -/
+/-! ## M8 axiom guards (enabled at the M8 proof gate) -/
 
--- /-- info: 'pfaffian_singleBorder_eq_prefixSum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms pfaffian_singleBorder_eq_prefixSum
+/-- info: 'pfaffian_singleBorder_eq_prefixSum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms pfaffian_singleBorder_eq_prefixSum
 
--- /-- info: 'additive_single_border_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms additive_single_border_bound
+/-- info: 'additive_single_border_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms additive_single_border_bound
 
--- /-- info: 'convex_single_border_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms convex_single_border_bound
+/-- info: 'convex_single_border_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms convex_single_border_bound
 
--- /-- info: 'additive_double_border_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms additive_double_border_bound
+/-- info: 'additive_double_border_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms additive_double_border_bound
 
--- /-- info: 'convex_double_border_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms convex_double_border_bound
+/-- info: 'convex_double_border_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms convex_double_border_bound
 
--- /-- info: 'topCoeff_ιMulti' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms topCoeff_ιMulti
+/-- info: 'topCoeff_ιMulti' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms topCoeff_ιMulti
 
--- /-- info: 'topCoeff_ιMulti_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms topCoeff_ιMulti_of_ne
+/-- info: 'topCoeff_ιMulti_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms topCoeff_ιMulti_of_ne
 
--- /-- info: 'topCoeff_topForm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms topCoeff_topForm
+/-- info: 'topCoeff_topForm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms topCoeff_topForm
 
--- /-- info: 'eq_topCoeff_smul_topForm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms eq_topCoeff_smul_topForm
+/-- info: 'eq_topCoeff_smul_topForm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms eq_topCoeff_smul_topForm
 
--- /-- info: 'twoForm_pow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms twoForm_pow
+/-- info: 'twoForm_pow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms twoForm_pow
 
--- /-- info: 'twoForm_pow_mul_ι' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms twoForm_pow_mul_ι
+/-- info: 'twoForm_pow_mul_ι' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms twoForm_pow_mul_ι
 
--- /-- info: 'twoForm_pow_mul_ι_mul_ι' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms twoForm_pow_mul_ι_mul_ι
+/-- info: 'twoForm_pow_mul_ι_mul_ι' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms twoForm_pow_mul_ι_mul_ι
 
--- /-- info: 'amForm_pow_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms amForm_pow_eq
+/-- info: 'amForm_pow_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms amForm_pow_eq
 
--- /-- info: 'amForm_pow_mul_x_mul_L_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms amForm_pow_mul_x_mul_L_eq
+/-- info: 'amForm_pow_mul_x_mul_L_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms amForm_pow_mul_x_mul_L_eq
 
--- /-- info: 'amForm_pow_mul_L_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms amForm_pow_mul_L_eq
+/-- info: 'amForm_pow_mul_L_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms amForm_pow_mul_L_eq
 
--- /-- info: 'amForm_pow_mul_x_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms amForm_pow_mul_x_eq
+/-- info: 'amForm_pow_mul_x_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms amForm_pow_mul_x_eq
 
--- /-- info: 'amK_eq_pfaffian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms amK_eq_pfaffian
+/-- info: 'amK_eq_pfaffian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms amK_eq_pfaffian
 
--- /-- info: 'amKL_eq_pfaffian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms amKL_eq_pfaffian
+/-- info: 'amKL_eq_pfaffian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms amKL_eq_pfaffian
 
--- /-- info: 'amKxL_eq_pfaffian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms amKxL_eq_pfaffian
+/-- info: 'amKxL_eq_pfaffian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms amKxL_eq_pfaffian
 
--- /-- info: 'amK_comp_perm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms amK_comp_perm
+/-- info: 'amK_comp_perm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms amK_comp_perm
 
--- /-- info: 'amKxL_comp_perm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms amKxL_comp_perm
+/-- info: 'amKxL_comp_perm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms amKxL_comp_perm
 
--- /-- info: 'amKL_comp_perm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms amKL_comp_perm
+/-- info: 'amKL_comp_perm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms amKL_comp_perm
 
--- /-- info: 'amK_sign_of_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms amK_sign_of_strictMono
+/-- info: 'amK_sign_of_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms amK_sign_of_strictMono
 
--- /-- info: 'amKL_sign_of_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms amKL_sign_of_strictMono
+/-- info: 'amKL_sign_of_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms amKL_sign_of_strictMono
 
--- /-- info: 'amKxL_sign_of_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms amKxL_sign_of_strictMono
+/-- info: 'amKxL_sign_of_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms amKxL_sign_of_strictMono
 
--- /-- info: 'albouy_moeckel_of_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms albouy_moeckel_of_strictMono
+/-- info: 'albouy_moeckel_of_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms albouy_moeckel_of_strictMono
 
--- /-- info: 'albouy_moeckel_of_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms albouy_moeckel_of_injective
+/-- info: 'albouy_moeckel_of_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms albouy_moeckel_of_injective
 
--- /-- info: 'amNonsingular_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms amNonsingular_iff
+/-- info: 'amNonsingular_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms amNonsingular_iff
 
--- /-- info: 'albouy_moeckel_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms albouy_moeckel_conjecture
+/-- info: 'albouy_moeckel_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms albouy_moeckel_conjecture
 
 /-! ## Non-vacuity
 

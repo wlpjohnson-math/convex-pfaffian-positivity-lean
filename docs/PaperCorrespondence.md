@@ -23,6 +23,9 @@ Status:
 
 - **Formalized**: a Lean theorem implies the paper's statement, after the translation described
   in [Conventions](#conventions).
+- **Formalized, more general**: formalized, and the Lean statement is stronger in the way stated.
+- **Formalized via a bridge**: formalized, with the named lemma translating between the paper's
+  objects and the ones used in the proof.
 - **Partial**: Lean proves part of the statement, or a weaker statement.
 - **Statement only**: the statement is in the repository and compiles, but its proof, or a proof
   it depends on, is `sorry`. Nothing marked this way is established.
@@ -49,11 +52,11 @@ proved, and their axioms are covered by the axiom guard of the `Spec.lean` theor
 | [Rainbow Bound](#rainbow-bound) (Theorem 1.1) | Formalized | `additive_rainbow_bound`, `convex_rainbow_bound` |
 | [Alternating Prefix Sums](#alternating-prefix-sums) (Lemma 4.1) | Partial: the real inequality `Z_q(A) ≥ 0` only | `prefixSum_nonneg`†; `pfaffian_oneBorder`† |
 | [Endpoint Inequality](#endpoint-inequality) (Proposition 4.2) | Partial: the real inequality for `S = [n]` only | `outer_pair_bound`; `firstRowPartial_eq_abel`†, `firstRowPartial_eq_sub`† |
-| [Singly Bordered Pfaffian](#bordered-pfaffians) (Corollary 5.1) | Statement only | `additive_single_border_bound`, `convex_single_border_bound`; `pfaffian_singleBorder_eq_prefixSum` for `Pf = Z_{n+1}(A)` |
-| [Doubly Bordered Pfaffian](#bordered-pfaffians) (Corollary 5.2) | Statement only | `additive_double_border_bound`, `convex_double_border_bound` |
-| [Albouy–Moeckel normalizations](#albouy-moeckel-normalizations) of `K_{2m}`, `K^L_{2m+1}`, `K^{xL}_{2m}` (before Corollary 5.3) | Statement only | `amK_eq_pfaffian`, `amKL_eq_pfaffian`, `amKxL_eq_pfaffian` |
-| [Albouy–Moeckel](#albouy-moeckel-corollary) (Corollary 5.3), strictly ordered configurations | Statement only, except the ordinary even-order Pfaffian (Partial: `albouy_moeckel_pos`) | `albouy_moeckel_of_strictMono` |
-| [The Albouy–Moeckel conjecture](#the-albouy-moeckel-conjecture) as stated in their paper (Corollary 5.3, second sentence), all nonsingular configurations | Statement only | `albouy_moeckel_conjecture`, `albouy_moeckel_of_injective` |
+| [Singly Bordered Pfaffian](#bordered-pfaffians) (Corollary 5.1) | Formalized, more general (every odd `n`, including `n = 1`) | `additive_single_border_bound`, `convex_single_border_bound`; `pfaffian_singleBorder_eq_prefixSum` for `Pf = Z_{n+1}(A)` |
+| [Doubly Bordered Pfaffian](#bordered-pfaffians) (Corollary 5.2) | Formalized, more general (the kernel form includes the explicit lower bound) | `additive_double_border_bound`, `convex_double_border_bound` |
+| [Albouy–Moeckel normalizations](#albouy-moeckel-normalizations) of `K_{2m}`, `K^L_{2m+1}`, `K^{xL}_{2m}` (before Corollary 5.3) | Formalized via a bridge (`twoForm_pow`, `twoForm_pow_mul_ι`, `twoForm_pow_mul_ι_mul_ι`) | `amK_eq_pfaffian`, `amKL_eq_pfaffian`, `amKxL_eq_pfaffian` |
+| [Albouy–Moeckel](#albouy-moeckel-corollary) (Corollary 5.3), strictly ordered configurations | Formalized via a bridge (`amK_eq_pfaffian`, `amKL_eq_pfaffian`, `amKxL_eq_pfaffian`) | `albouy_moeckel_of_strictMono` |
+| [The Albouy–Moeckel conjecture](#the-albouy-moeckel-conjecture) as stated in their paper (Corollary 5.3, second sentence), all nonsingular configurations | Formalized | `albouy_moeckel_conjecture`, `albouy_moeckel_of_injective` |
 | `dim S(x) = 2` (remark after Corollary 5.3, from Theorem 1 of Albouy–Moeckel) | Not formalized (cited; out of scope) | — |
 | [Optimality of the Rainbow Bound](#optimality-of-the-rainbow-bound) (Theorem 1.2) | Partial: a weaker conclusion, by a different construction | `exists_pfaffian_lt_prod_of_ne_rainbow` |
 | Affine Kernel Pfaffian (Lemma 6.1) | Not formalized | — |
@@ -62,7 +65,8 @@ proved, and their axioms are covered by the axiom guard of the `Spec.lean` theor
 The paper also uses, without stating them as numbered results, `Pf(P A Pᵀ) = det(P) Pf(A)`, the
 Pfaffian–determinant identity for block matrices, the matrix determinant lemma, and that a
 Pfaffian is alternating in two bordering vectors. None of these is in the repository; they are
-used only in results marked "Not formalized" or "Statement only" above.
+used only in results marked "Not formalized" above, or are avoided by the Lean proof (see
+[Bordered Pfaffians](#bordered-pfaffians)).
 
 ## Result-by-result notes
 
@@ -294,7 +298,8 @@ alternating prefix sums `Z_q` of `K_{[2,n]}`, with coefficients `a_[1,q](K) ≥ 
 ### Bordered Pfaffians
 
 Manuscript Corollary 5.1, `cor:single-border`, and Corollary 5.2, `cor:double-border`.
-**Statement only** (`Bordered.lean`).
+Corollary 5.1: **Formalized, more general** (every odd `n`). Corollary 5.2: **Formalized, more
+general** (explicit lower bound in the kernel form). `Bordered.lean`.
 
 ```lean
 theorem pfaffian_singleBorder_eq_prefixSum (n : ℕ) (K : Matrix ℕ ℕ ℝ) :
@@ -340,10 +345,23 @@ Differences from the paper:
 - The kernel form of Corollary 5.2 includes the explicit lower bound. The paper's "in particular"
   states only strict positivity.
 
+Proofs:
+
+- Corollary 5.1. The corner `c = K(1, n)` is subtracted from every entry, which leaves an
+  additive family; the one-border identity `pfaffian_oneBorder` with height `c` and the
+  Additive lower bound then give `c · Z_{n+1}(K) ≥ c^{m+1}`.
+- Corollary 5.2. The decomposition into layers `d_g D_g` is the paper's. The lower bound on
+  `D_g` is obtained differently: two new points joined to `[1, g]` and `[g+1, n]` with weight
+  `s` give a Pfaffian `s² R(s)` with `R(0) = D_g` (`pfaffian_twoStep`, `twoStepQuot_zero`);
+  `F_{n+2}` is monotone in the interval coefficients (`aeval_intervalPfaffian_mono`), so
+  `R(s)` is at least its value for the constant family `c`, and `s → 0`
+  (`le_twoStepQuot_zero`). No `st`-coefficient is extracted, and alternation in the two
+  borders is not used as a general lemma.
+
 ### Albouy-Moeckel corollary
 
 Manuscript Corollary 5.3 (no label), in the section *Bordered Pfaffians and Albouy–Moeckel*.
-**Statement only**, except the ordinary even-order Pfaffian.
+**Formalized via a bridge** (the three normalizations).
 
 ```lean
 theorem albouy_moeckel_pos (n : ℕ) (hn : Even n) (x : ℕ → ℝ)
@@ -353,8 +371,7 @@ theorem albouy_moeckel_pos (n : ℕ) (hn : Even n) (x : ℕ → ℝ)
 
 `albouy_moeckel_pos` has a complete proof: `Pf A_f(x) > 0` for `f(r) = r^{−2}`, every even `n` and
 `x_1 < ⋯ < x_n`, for the Pfaffian in the normalization used here. The corollary for the
-Albouy–Moeckel functions themselves is stated in `AlbouyMoeckel.lean`; its proof depends on
-`sorry`:
+Albouy–Moeckel functions themselves is in `AlbouyMoeckel.lean`:
 
 ```lean
 theorem albouy_moeckel_of_strictMono {x : Fin n → ℝ} (hx : StrictMono x) :
@@ -368,7 +385,8 @@ configurations. The paper gives this sign only through the normalizations.
 
 ### Albouy-Moeckel normalizations
 
-The display before Corollary 5.3. **Statement only** (`AlbouyMoeckel.lean`).
+The display before Corollary 5.3. **Formalized via a bridge** (`twoForm_pow`, `twoForm_pow_mul_ι`,
+`twoForm_pow_mul_ι_mul_ι`; `AlbouyMoeckel.lean`).
 
 The functions are defined as in Albouy–Moeckel, §2–3, in `ExteriorAlgebra ℝ (Fin n → ℝ)`:
 
@@ -382,7 +400,7 @@ The functions are defined as in Albouy–Moeckel, §2–3, in `ExteriorAlgebra �
 | nonsingular (Newtonian law) | `AMNonsingular` |
 
 Equation (10) itself is `amForm_pow_eq`, `amForm_pow_mul_x_mul_L_eq`, `amForm_pow_mul_L_eq` and
-`amForm_pow_mul_x_eq`; these four have complete proofs.
+`amForm_pow_mul_x_eq`.
 
 ```lean
 theorem amK_eq_pfaffian (n : ℕ) (hn : Even n) (x : ℕ → ℝ) (hx : StrictMonoOn x (Set.Icc 1 n)) :
@@ -410,7 +428,7 @@ recorded in the module docstrings. In the third formula `(−1)^m` arises as `(�
 `x_1 < ⋯ < x_n`, which the paper does not say there; the Lean statements assume it.
 
 The bridge is general and has no Albouy–Moeckel content: `twoForm_pow`, `twoForm_pow_mul_ι` and
-`twoForm_pow_mul_ι_mul_ι` (`ExteriorPfaffian.lean`, **Statement only**) express
+`twoForm_pow_mul_ι_mul_ι` (`ExteriorPfaffian.lean`) express
 `(∑_{i<j} A_ij e_i ∧ e_j)^k`, alone or times one or two vectors, as `±k!` times a Pfaffian, over
 any commutative ring.
 
@@ -418,7 +436,7 @@ any commutative ring.
 
 A. Albouy and R. Moeckel, *The inverse problem for collinear central configurations*, §3: "for the
 Newtonian potential, `K_n(x)`, `K_n^{xL}(x)` and `K_n^L(x)` are actually nonzero for all
-nonsingular configurations `x`". **Statement only.**
+nonsingular configurations `x`". **Formalized** (`AlbouyMoeckel.lean`).
 
 ```lean
 def AMNonsingular (x : Fin n → ℝ) : Prop :=
@@ -520,8 +538,8 @@ proved here by composing with `r ↦ r⁻¹`.
 | First departure from the rainbow; the `ε = 0` construction | `exists_first_departure`, `pfaffian_sharp_zero`, `prod_sharp_zero` | `Sharpness.lean` |
 | Continuity of the Pfaffian in its entries | `continuous_pfaffian` | `Sharpness.lean` |
 | Coefficient of `e_1 ∧ ⋯ ∧ e_n` in the exterior algebra of `Rⁿ` | `topCoeff`, `topCoeff_ιMulti`, `topCoeff_ιMulti_of_ne`, `topCoeff_topForm`, `eq_topCoeff_smul_topForm` | `ExteriorPfaffian.lean` |
-| Powers of two-forms as Pfaffians (Statement only) | `twoForm_pow`, `twoForm_pow_mul_ι`, `twoForm_pow_mul_ι_mul_ι` | `ExteriorPfaffian.lean` |
-| Permuting the bodies (Statement only) | `amK_comp_perm`, `amKxL_comp_perm`, `amKL_comp_perm` | `AlbouyMoeckel.lean` |
+| Powers of two-forms as Pfaffians | `twoForm_pow`, `twoForm_pow_mul_ι`, `twoForm_pow_mul_ι_mul_ι` | `ExteriorPfaffian.lean` |
+| Permuting the bodies | `amK_comp_perm`, `amKxL_comp_perm`, `amKL_comp_perm` | `AlbouyMoeckel.lean` |
 | Sanity tests (`n = 2, 4` formulas, a numerical value, `Pf(𝟙̃_n) = 1` at `n = 2, 4, 6`; small bordered matrices, two-forms and Albouy–Moeckel functions) | `PfaffianTests.*` | `Tests.lean` |
 
 All files are in [`PfaffianLean/`](../PfaffianLean).
@@ -560,7 +578,7 @@ translated to compare it with the paper.
   (`spec_pfaffian_Icc_two`, `spec_pfaffian_Icc_four`), and by the first-row expansion
   `Pf(A) = ∑_{j=2}^{n} (−1)^j A_1j Pf(A([n] ∖ {1, j}))` (`pfaffian_Icc_one_eq_sum`), the sign
   used in the paper's `T_m`. `Z_q` uses the paper's sign `(−1)^{i+1}`. The Albouy–Moeckel
-  normalization signs `(−1)^m` are Statement only; see
+  normalization signs `(−1)^m` are part of the formalized normalizations; see
   [Albouy–Moeckel normalizations](#albouy-moeckel-normalizations). See also
   [Checking the Pfaffian definition](Auditing.md#checking-the-pfaffian-definition).
 - **Twin rows.** The twin hypothesis is stated on upper entries: `A y z = A y' z` for `z > y'`
