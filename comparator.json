@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ConvexPfaffian.diameter_bound",
+    "ConvexPfaffian.diameter_bound_skew",
+    "ConvexPfaffian.rainbow_bound",
+    "ConvexPfaffian.rainbow_bound_of_nonneg_coefficients",
+    "ConvexPfaffian.interval_decomposition",
+    "ConvexPfaffian.interval_decomposition_corner",
+    "ConvexPfaffian.interval_decomposition_pfaffian",
+    "ConvexPfaffian.twin_rows",
+    "ConvexPfaffian.twin_rows_consecutive",
+    "ConvexPfaffian.coeff_nonneg",
+    "ConvexPfaffian.homogeneous",
+    "ConvexPfaffian.coeff_corner",
+    "ConvexPfaffian.pfaffian_all_ones",
+    "ConvexPfaffian.interval_coefficients_nonneg",
+    "ConvexPfaffian.alternating_prefix_sum_nonneg",
+    "ConvexPfaffian.endpoint_inequality",
+    "ConvexPfaffian.albouy_moeckel_even_pos",
+    "ConvexPfaffian.rainbow_mem_perfectMatchings",
+    "ConvexPfaffian.non_rainbow_not_lower_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

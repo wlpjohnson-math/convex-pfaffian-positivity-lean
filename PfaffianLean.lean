@@ -1,13 +1,15 @@
-import PfaffianLean.Pfaffian
-import PfaffianLean.Tests
-import PfaffianLean.Families
-import PfaffianLean.IntervalDecomposition
-import PfaffianLean.ConvexKernel
-import PfaffianLean.TwinRows
-import PfaffianLean.PfaffianFacts
-import PfaffianLean.CoeffPositivity
-import PfaffianLean.LowerBounds
-import PfaffianLean.PowerKernels
-import PfaffianLean.Rainbow
-import PfaffianLean.Sharpness
-import PfaffianLean.Spec
+module
+
+public import PfaffianLean.Pfaffian
+public import PfaffianLean.Tests
+public import PfaffianLean.Families
+public import PfaffianLean.IntervalDecomposition
+public import PfaffianLean.ConvexKernel
+public import PfaffianLean.TwinRows
+public import PfaffianLean.PfaffianFacts
+public import PfaffianLean.CoeffPositivity
+public import PfaffianLean.LowerBounds
+public import PfaffianLean.PowerKernels
+public import PfaffianLean.Rainbow
+public import PfaffianLean.Sharpness
+public import PfaffianLean.Spec

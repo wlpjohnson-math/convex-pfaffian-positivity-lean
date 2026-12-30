@@ -1,4 +1,6 @@
-import PfaffianLean.LowerBounds
+module
+
+public import PfaffianLean.LowerBounds
 
 /-!
 # Power kernels
@@ -11,6 +13,8 @@ Mathlib has convexity of `r ↦ r^p` only for `p ≥ 1` (`convexOn_rpow`), conca
 `0 ≤ p ≤ 1` (`Real.concaveOn_rpow`) and convexity for integer exponents (`convexOn_zpow`), so the
 convexity of `r ↦ r^(-p)` on `(0, ∞)` is proved here by composition (`convexOn_rpow_neg`).
 -/
+
+@[expose] public section
 
 open Finset
 

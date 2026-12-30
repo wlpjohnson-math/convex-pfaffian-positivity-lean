@@ -26,7 +26,7 @@ on, and records exactly which results of the paper are checked and in what form.
 - **Not formalized:** the singly and doubly bordered Pfaffian corollaries and the Albouy–Moeckel
   normalizations. **The Albouy–Moeckel conjecture itself is not formalized.**
 
-There is no `sorry`, and every result in [`PfaffianLean/Spec.lean`](PfaffianLean/Spec.lean)
+There is no `sorry` outside the statement file `Challenge.lean` (see [Palomar](#palomar)), and every result in [`PfaffianLean/Spec.lean`](PfaffianLean/Spec.lean)
 depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Main theorem
@@ -119,9 +119,19 @@ module, so `lake build` fails if any statement, definition or axiom list changes
 is the subject of the correspondence document. Provenance, the trusted base, signed commits and
 reproducibility are covered in [docs/Auditing.md](docs/Auditing.md).
 
+## Palomar
+
+For the [Palomar](https://palomar-registry.org/) registry, [`Challenge.lean`](Challenge.lean)
+restates the definitions and the formalized and partially formalized results using only Mathlib,
+with `sorry` proofs; partial and weaker forms are marked in the docstrings.
+[`Solution.lean`](Solution.lean) proves the same declarations (namespace `ConvexPfaffian`) from
+this library. [`comparator.json`](comparator.json) lists the compared theorems and permitted axioms,
+and [`formalization.yaml`](formalization.yaml) records scope and provenance. These files were
+prepared with Claude Sonnet 5.6, after the statement review of `Spec.lean` described below.
+
 ## Building
 
-The project uses Lean `v4.34.1` (see `lean-toolchain`) and Mathlib `v4.34.1` (pinned in
+The project uses Lean `v4.37.1` (see `lean-toolchain`) and Mathlib `v4.37.1` (pinned in
 `lake-manifest.json`).
 
 ```sh

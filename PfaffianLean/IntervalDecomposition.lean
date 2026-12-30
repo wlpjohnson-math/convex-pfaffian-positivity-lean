@@ -1,4 +1,6 @@
-import PfaffianLean.Families
+module
+
+public import PfaffianLean.Families
 
 /-!
 # The Interval decomposition lemma
@@ -7,6 +9,8 @@ For every family `K` on `[n]` and all `1 ≤ i < j ≤ n`,
 `K(i, j) = ∑_{J ∈ I_n, J ∋ i, j} α_J(K)`. Hence `Pf(K) = F_n(α(K))` (via the evaluation lemma
 `RingHom.map_pfaffian`), and `α_[1,n](K) = K(1, n)`.
 -/
+
+@[expose] public section
 
 open Finset MvPolynomial
 

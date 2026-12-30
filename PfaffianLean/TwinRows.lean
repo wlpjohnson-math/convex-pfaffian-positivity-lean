@@ -1,4 +1,6 @@
-import PfaffianLean.Pfaffian
+module
+
+public import PfaffianLean.Pfaffian
 
 /-!
 # The Twin rows lemma
@@ -16,6 +18,8 @@ is a weight-preserving, fixed-point-free involution on the matchings not contain
 that changes the crossing number by an odd amount, so those terms cancel; the matchings
 containing `(y, y')` give `A_{y y'} · Pf_{S ∖ {y, y'}} A`.
 -/
+
+@[expose] public section
 
 open Finset
 

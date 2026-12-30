@@ -1,4 +1,6 @@
-import PfaffianLean.LowerBounds
+module
+
+public import PfaffianLean.LowerBounds
 
 /-!
 # The rainbow bound
@@ -17,6 +19,8 @@ The prefix sums are shown `≥ 0` with a one-border family: a new first point wh
 The rainbow bound then follows by peeling outer pairs, using that `𝒜_n` is closed under deleting
 the first or the last point.
 -/
+
+@[expose] public section
 
 open Finset
 

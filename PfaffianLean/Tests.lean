@@ -1,4 +1,7 @@
-import PfaffianLean.Pfaffian
+module
+
+public import PfaffianLean.Pfaffian
+meta import PfaffianLean.Pfaffian -- for the `#guard` evaluation below
 
 /-!
 # Sanity tests for the Pfaffian
@@ -7,6 +10,8 @@ Small cases of the definition: the `2 × 2` and `4 × 4` formulas, a numerical `
 evaluated by `#guard`, and `Pf(𝒯) = 1` for the skew matrix `𝒯` with all upper entries `1` at
 `n = 2, 4, 6`.
 -/
+
+@[expose] public section
 
 open Finset
 

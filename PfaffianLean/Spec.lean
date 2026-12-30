@@ -1,13 +1,15 @@
-import PfaffianLean.Pfaffian
-import PfaffianLean.Tests
-import PfaffianLean.IntervalDecomposition
-import PfaffianLean.ConvexKernel
-import PfaffianLean.TwinRows
-import PfaffianLean.CoeffPositivity
-import PfaffianLean.LowerBounds
-import PfaffianLean.PowerKernels
-import PfaffianLean.Rainbow
-import PfaffianLean.Sharpness
+module
+
+public import PfaffianLean.Pfaffian
+public import PfaffianLean.Tests
+public import PfaffianLean.IntervalDecomposition
+public import PfaffianLean.ConvexKernel
+public import PfaffianLean.TwinRows
+public import PfaffianLean.CoeffPositivity
+public import PfaffianLean.LowerBounds
+public import PfaffianLean.PowerKernels
+public import PfaffianLean.Rainbow
+public import PfaffianLean.Sharpness
 
 /-!
 # Specification
@@ -29,33 +31,35 @@ concrete `f` and `x`, proving all the other hypotheses from Mathlib. Like everyt
 file, it changes only at gates.
 -/
 
+@[expose] public section
+
 set_option linter.style.longLine false
 
 /-! ## Definitions (M0) -/
 
 /--
-info: def edges.{u_1} : {ι : Type u_1} → [LinearOrder ι] → Finset ι → Finset (ι × ι) :=
+info: @[expose] def edges.{u_1} : {ι : Type u_1} → [LinearOrder ι] → Finset ι → Finset (ι × ι) :=
 fun {ι} [LinearOrder ι] S ↦ {e ∈ S ×ˢ S | e.1 < e.2}
 -/
 #guard_msgs in
 #print edges
 
 /--
-info: def perfectMatchings.{u_1} : {ι : Type u_1} → [LinearOrder ι] → Finset ι → Finset (Finset (ι × ι)) :=
+info: @[expose] def perfectMatchings.{u_1} : {ι : Type u_1} → [LinearOrder ι] → Finset ι → Finset (Finset (ι × ι)) :=
 fun {ι} [LinearOrder ι] S ↦ {M ∈ (edges S).powerset | ∀ s ∈ S, {e ∈ M | e.1 = s ∨ e.2 = s}.card = 1}
 -/
 #guard_msgs in
 #print perfectMatchings
 
 /--
-info: def crossings.{u_1} : {ι : Type u_1} → [LinearOrder ι] → Finset (ι × ι) → ℕ :=
+info: @[expose] def crossings.{u_1} : {ι : Type u_1} → [LinearOrder ι] → Finset (ι × ι) → ℕ :=
 fun {ι} [LinearOrder ι] M ↦ {p ∈ M ×ˢ M | p.1.1 < p.2.1 ∧ p.2.1 < p.1.2 ∧ p.1.2 < p.2.2}.card
 -/
 #guard_msgs in
 #print crossings
 
 /--
-info: def pfaffian.{u_1, u_2} : {ι : Type u_1} →
+info: @[expose] def pfaffian.{u_1, u_2} : {ι : Type u_1} →
   [LinearOrder ι] → {R : Type u_2} → [CommRing R] → Finset ι → Matrix ι ι R → R :=
 fun {ι} [LinearOrder ι] {R} [CommRing R] S A ↦ ∑ M ∈ perfectMatchings S, (-1) ^ crossings M * ∏ e ∈ M, A e.1 e.2
 -/
@@ -63,7 +67,7 @@ fun {ι} [LinearOrder ι] {R} [CommRing R] S A ↦ ∑ M ∈ perfectMatchings S,
 #print pfaffian
 
 /--
-info: def skewExtension.{u_1, u_2} : {ι : Type u_1} →
+info: @[expose] def skewExtension.{u_1, u_2} : {ι : Type u_1} →
   [LinearOrder ι] → {R : Type u_2} → [CommRing R] → Matrix ι ι R → Matrix ι ι R :=
 fun {ι} [LinearOrder ι] {R} [CommRing R] K ↦ Matrix.of fun i j ↦ if i < j then K i j else if j < i then -K j i else 0
 -/
@@ -169,49 +173,49 @@ theorem spec_pfaffian_skewOnes_six {R : Type*} [CommRing R] :
 /-! ## Definitions (M1) -/
 
 /--
-info: def intervals : ℕ → Finset (ℕ × ℕ) :=
+info: @[expose] def intervals : ℕ → Finset (ℕ × ℕ) :=
 fun n ↦ {J ∈ Icc 1 n ×ˢ Icc 1 n | J.1 < J.2}
 -/
 #guard_msgs in
 #print intervals
 
 /--
-info: def pad : ℕ → Matrix ℕ ℕ ℝ → ℕ → ℕ → ℝ :=
+info: @[expose] def pad : ℕ → Matrix ℕ ℕ ℝ → ℕ → ℕ → ℝ :=
 fun n K i j ↦ if i = 0 ∨ j = n + 1 then 0 else K i j
 -/
 #guard_msgs in
 #print pad
 
 /--
-info: def alpha : ℕ → Matrix ℕ ℕ ℝ → ℕ × ℕ → ℝ :=
+info: @[expose] def alpha : ℕ → Matrix ℕ ℕ ℝ → ℕ × ℕ → ℝ :=
 fun n K J ↦ pad n K J.1 J.2 - pad n K (J.1 - 1) J.2 - pad n K J.1 (J.2 + 1) + pad n K (J.1 - 1) (J.2 + 1)
 -/
 #guard_msgs in
 #print alpha
 
 /--
-info: def additiveClass : ℕ → Set (Matrix ℕ ℕ ℝ) :=
+info: @[expose] def additiveClass : ℕ → Set (Matrix ℕ ℕ ℝ) :=
 fun n ↦ {K | ∀ J ∈ intervals n, 0 ≤ alpha n K J}
 -/
 #guard_msgs in
 #print additiveClass
 
 /--
-info: def intervalMatrix : (n : ℕ) → Matrix ℕ ℕ (MvPolynomial ↥(intervals n) ℤ) :=
+info: @[expose] def intervalMatrix : (n : ℕ) → Matrix ℕ ℕ (MvPolynomial ↥(intervals n) ℤ) :=
 fun n ↦ Matrix.of fun i j ↦ ∑ J with i ∈ Icc (↑J).1 (↑J).2 ∧ j ∈ Icc (↑J).1 (↑J).2, MvPolynomial.X J
 -/
 #guard_msgs in
 #print intervalMatrix
 
 /--
-info: def intervalPfaffian : (n : ℕ) → MvPolynomial ↥(intervals n) ℤ :=
+info: @[expose] def intervalPfaffian : (n : ℕ) → MvPolynomial ↥(intervals n) ℤ :=
 fun n ↦ pfaffian (Icc 1 n) (intervalMatrix n)
 -/
 #guard_msgs in
 #print intervalPfaffian
 
 /--
-info: def kernel : (ℝ → ℝ) → (ℕ → ℝ) → Matrix ℕ ℕ ℝ :=
+info: @[expose] def kernel : (ℝ → ℝ) → (ℕ → ℝ) → Matrix ℕ ℕ ℝ :=
 fun f x ↦ Matrix.of fun i j ↦ f (x j - x i)
 -/
 #guard_msgs in
@@ -449,7 +453,7 @@ theorem spec_convex_rainbow_bound (f : ℝ → ℝ) (hpos : ∀ t ∈ Set.Ioi (0
 /-! ## Definitions (M7) -/
 
 /--
-info: def rainbow : ℕ → Finset (ℕ × ℕ) :=
+info: @[expose] def rainbow : ℕ → Finset (ℕ × ℕ) :=
 fun n ↦ image (fun k ↦ (k, n + 1 - k)) (Icc 1 (n / 2))
 -/
 #guard_msgs in

@@ -1,4 +1,6 @@
-import PfaffianLean.Pfaffian
+module
+
+public import PfaffianLean.Pfaffian
 
 /-!
 # Families, mixed differences, the additive class and the interval model
@@ -13,6 +15,8 @@ An interval `[p, q]` is written as the pair `(p, q)`. The polynomial `F_n` is
 `intervalPfaffian n`, with one variable for each interval `J ∈ I_n` (the variable type is the
 subtype of `intervals n`).
 -/
+
+@[expose] public section
 
 open Finset MvPolynomial
 

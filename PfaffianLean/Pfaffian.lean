@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Pfaffians as signed sums over perfect matchings
@@ -16,6 +18,8 @@ Only the entries `A a b` with `a < b` (both in `S`) enter the definition, so the
 family `K(i, j)`, `i < j`, is the Pfaffian of its skew extension (`pfaffian_skewExtension`).
 For `|S|` odd there are no perfect matchings and the Pfaffian is `0`.
 -/
+
+@[expose] public section
 
 open Finset
 

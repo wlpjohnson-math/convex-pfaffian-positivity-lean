@@ -1,4 +1,6 @@
-import PfaffianLean.Rainbow
+module
+
+public import PfaffianLean.Rainbow
 
 /-!
 # Only the rainbow survives
@@ -20,6 +22,8 @@ and what is left has all entries `1`: `Pf = 9^(n/2 - k - 1)`. The product over `
 Both sides are continuous in `ε`, so the strict inequality persists for small `ε > 0`, where the
 points are strictly increasing.
 -/
+
+@[expose] public section
 
 open Finset
 

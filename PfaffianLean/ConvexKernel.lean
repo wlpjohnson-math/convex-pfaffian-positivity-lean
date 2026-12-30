@@ -1,4 +1,6 @@
-import PfaffianLean.IntervalDecomposition
+module
+
+public import PfaffianLean.IntervalDecomposition
 
 /-!
 # Additivity of convex kernels
@@ -6,6 +8,8 @@ import PfaffianLean.IntervalDecomposition
 If `f ≥ 0` is nonincreasing and convex on `(0, ∞)` and `x_1 < ⋯ < x_n`, then
 `K_{f,x} ∈ 𝒜_n` and `α_[1,n](K_{f,x}) = f(x_n - x_1)`.
 -/
+
+@[expose] public section
 
 open Finset
 

@@ -1,6 +1,8 @@
-import PfaffianLean.Families
-import PfaffianLean.TwinRows
-import PfaffianLean.PfaffianFacts
+module
+
+public import PfaffianLean.Families
+public import PfaffianLean.TwinRows
+public import PfaffianLean.PfaffianFacts
 
 /-!
 # Coefficient positivity
@@ -20,6 +22,8 @@ We also check the expansion of `F_4`.
   no `J ∈ S`, `F^S = 0`; (ii) otherwise some gap `y` is cut by no `J ∈ S`, the rows `y`, `y + 1`
   are twins, and `F^S = s · F_{n-2}(b)` with `s` and the `b_{J'}` sums of variables.
 -/
+
+@[expose] public section
 
 open Finset MvPolynomial
 

@@ -1,6 +1,8 @@
-import PfaffianLean.IntervalDecomposition
-import PfaffianLean.ConvexKernel
-import PfaffianLean.CoeffPositivity
+module
+
+public import PfaffianLean.IntervalDecomposition
+public import PfaffianLean.ConvexKernel
+public import PfaffianLean.CoeffPositivity
 
 /-!
 # The Additive lower bound and the Convex lower bound
@@ -9,6 +11,8 @@ import PfaffianLean.CoeffPositivity
 * Convex lower bound: for `f` positive, nonincreasing and convex on `(0, ∞)`, even `n`, and
   `x_1 < ⋯ < x_n`, `Pf A_f(x) ≥ f(x_n - x_1)^(n/2) > 0`.
 -/
+
+@[expose] public section
 
 open Finset MvPolynomial
 

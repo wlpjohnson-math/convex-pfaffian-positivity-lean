@@ -1,4 +1,6 @@
-import PfaffianLean.TwinRows
+module
+
+public import PfaffianLean.TwinRows
 
 /-!
 # Further facts about Pfaffians
@@ -11,6 +13,8 @@ import PfaffianLean.TwinRows
 * `pfaffian_skewOnes`: the skew matrix `𝒯` with all upper entries `1` has Pfaffian `1`, proved
   by the first-row expansion.
 -/
+
+@[expose] public section
 
 open Finset
 

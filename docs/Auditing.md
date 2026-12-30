@@ -24,7 +24,9 @@ the [README](../README.md).
   in `Spec.lean`. In particular none of them depends on `sorry`, which would add the axiom
   `sorryAx`.
 
-There is also no `sorry` anywhere in the source (see [Reproducibility](#reproducibility)).
+There is also no `sorry` in the proof development or in `Solution.lean` (see
+[Reproducibility](#reproducibility)); the only ones are the deliberate statement-only proofs in
+[`Challenge.lean`](../Challenge.lean).
 
 A build does **not** certify:
 
@@ -184,9 +186,9 @@ What signatures establish, and what they do not:
 
 ## Reproducibility
 
-**Versions.** Lean `v4.34.1` (`lean-toolchain`: `leanprover/lean4:v4.34.1`), installed
-automatically by `elan`. Mathlib `v4.34.1`, pinned in `lake-manifest.json` to commit
-`d13f23b723b8a846827a245b89c10fc7d3f11612`.
+**Versions.** Lean `v4.37.1` (`lean-toolchain`: `leanprover/lean4:v4.37.1`), installed
+automatically by `elan`. Mathlib `v4.37.1`, pinned in `lake-manifest.json` to commit
+`58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`.
 
 **Build.**
 

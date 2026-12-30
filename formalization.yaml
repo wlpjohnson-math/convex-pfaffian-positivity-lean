@@ -1,0 +1,210 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lean Formalization of Pfaffian Positivity for Convex Kernels and Optimal Matching Bounds"
+  description: >-
+    A Lean 4 and Mathlib formalization of part of the theory of Pfaffians of skew-symmetric
+    matrices with entries f(x_j - x_i), where x_1 < ... < x_n are points on the line and f is
+    positive, nonincreasing and convex. For even n it proves the Pfaffian diameter bound
+    Pf >= f(x_n - x_1)^(n/2) > 0 and the stronger rainbow bound, together with the underlying
+    interval decomposition, twin-rows lemma and coefficientwise positivity. Weaker or partial
+    forms of the optimality of the rainbow bound, of two auxiliary inequalities and of the
+    Albouy-Moeckel corollary are included. The Albouy-Moeckel conjecture itself is not formalized.
+  authors:
+    - "William Johnson"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "William Johnson"
+
+classification:
+  arxiv: ["math.CO", "math.DS"]
+  msc2020: ["15A15", "05A20", "15B48", "26A51", "70F10"]
+
+sources:
+  - title: "Pfaffian Positivity for Convex Kernels and Optimal Matching Bounds"
+    authors:
+      - "William Johnson"
+    id: "arXiv:2610.24371"
+    type: "paper"
+    location: "https://arxiv.org/abs/2610.24371"
+    relationship: "formalizes"
+    note: "Also hexagon:2612.06721. Theorem numbers used in this repository follow the draft the formalization was compared against."
+    author_endorsement: "participated"
+  - title: "The Inverse Problem for Collinear Central Configurations"
+    authors:
+      - "Alain Albouy"
+      - "Richard Moeckel"
+    type: "article"
+    location: "Celestial Mechanics and Dynamical Astronomy 77 (2000), no. 2"
+    relationship: "background"
+    note: "Source of the nonvanishing conjecture to which the paper applies its results. The conjecture is not formalized here."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: the Pfaffian Diameter Bound (Theorem 3.5), the Rainbow Bound (Theorem 1.1),
+    Interval Decomposition (Lemma 2.1), Twin Rows (Lemma 3.1, in greater generality), Coefficient
+    Positivity (Theorem 3.2), and Nonnegativity of Interval Coefficients (Lemma 3.4) except the
+    conjunct f(x_n - x_1) > 0. Partial: Alternating Prefix Sums (Lemma 4.1), only the real
+    inequality Z_q(A) >= 0; Endpoint Inequality (Proposition 4.2), only the real inequality for
+    S = [n]; Optimality of the Rainbow Bound (Theorem 1.2), only that the product over a
+    non-rainbow matching is not a universal lower bound (the paper proves the infimum of the
+    ratio is 0), by a different construction; Albouy-Moeckel corollary (Corollary 5.3), only
+    positivity of the ordinary even-order Pfaffian for f(r) = r^(-2). Not formalized: the singly
+    and doubly bordered Pfaffian corollaries (5.1, 5.2), the Albouy-Moeckel normalizations, and
+    the Affine Kernel Pfaffian and Constant Outer Layer lemmas (6.1, 6.2). The Albouy-Moeckel
+    conjecture itself is not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: "An AI agent wrote the Lean definitions, statements and proofs in Claude Code, using Lean and Mathlib, with author review of definitions and statements at staged gates."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Worked from a written excerpt of an early draft of the paper's proofs; statements were written with sorry and reviewed before proofs."
+    - method: "agent"
+      models: ["Claude Sonnet 5.6"]
+      framework: "Claude Code"
+      tool_setup: "An AI agent prepared the registry packaging: toolchain upgrade, module-system conversion, Challenge.lean, Solution.lean and metadata."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    The Lean code was written by AI agents. The author reviewed the definitions and theorem
+    statements frozen in PfaffianLean/Spec.lean against the paper before their proofs were
+    written; proofs are checked by Lean. Internal helper lemmas were not part of that review.
+
+fidelity:
+  divergences: >-
+    Matrices are families indexed by all natural numbers and Pfaffians are taken on finite index
+    sets; statements take arbitrary families, of which only the entries above the diagonal are
+    read. The Diameter and Rainbow Bounds also cover n = 0. Twin Rows is more general than the
+    paper's. Nonnegativity of Interval Coefficients assumes only f >= 0 and omits the conjunct
+    f(x_n - x_1) > 0. Lemma 4.1 and Proposition 4.2 are proved only as real inequalities,
+    Proposition 4.2 only for S = [n]. Theorem 1.2 and Corollary 5.3 are proved only in weaker
+    forms. The paper's A_n(a(A)) = A clause of Lemma 2.1 is not stated as a matrix identity. The
+    proofs of prefix-sum nonnegativity and of the weak optimality statement differ from the
+    paper's. Details are in docs/PaperCorrespondence.md.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "William Johnson"
+  notes: >-
+    The author reviewed the statements and definitions in PfaffianLean/Spec.lean against the
+    paper. The restatements in Challenge.lean and the statement of the alternating prefix sum
+    inequality (with its definition prefixSum, which is not in Spec.lean) were added afterwards
+    and have not yet had that review. No independent peer review of the formalization.
+
+alignment:
+  namespace: "ConvexPfaffian"
+  statements:
+    - source: "Theorem 3.5 (Pfaffian Diameter Bound)"
+      lean: "ConvexPfaffian.diameter_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Also covers n = 0."
+    - source: "Theorem 3.5 (skew-symmetric form)"
+      lean: "ConvexPfaffian.diameter_bound_skew"
+      module: "Solution"
+      status: "proved"
+      note: "Stated for the skew-symmetric matrix A_f(x)."
+    - source: "Theorem 1.1 (Rainbow Bound)"
+      lean: "ConvexPfaffian.rainbow_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Kernel form, with positivity of the product."
+    - source: "Theorem 1.1 (nonnegative interval coefficients)"
+      lean: "ConvexPfaffian.rainbow_bound_of_nonneg_coefficients"
+      module: "Solution"
+      status: "proved"
+      note: "Chain Pf(A) >= product >= corner entry to the n/2."
+    - source: "Lemma 2.1 (Interval Decomposition)"
+      lean: "ConvexPfaffian.interval_decomposition"
+      module: "Solution"
+      status: "proved"
+      note: "Displayed identity for 1 <= i < j <= n."
+    - source: "Lemma 2.1 (corner coefficient)"
+      lean: "ConvexPfaffian.interval_decomposition_corner"
+      module: "Solution"
+      status: "proved"
+      note: "a_[1,n](A) = A_1n."
+    - source: "Section 3, Pf(A) = Pf_n(a(A))"
+      lean: "ConvexPfaffian.interval_decomposition_pfaffian"
+      module: "Solution"
+      status: "proved"
+      note: "Evaluation of the polynomial Pf_n at the interval coefficients."
+    - source: "Lemma 3.1 (Twin Rows)"
+      lean: "ConvexPfaffian.twin_rows"
+      module: "Solution"
+      status: "proved"
+      note: "More general than the paper: any commutative ring."
+    - source: "Lemma 3.1 (Twin Rows, arbitrary index set)"
+      lean: "ConvexPfaffian.twin_rows_consecutive"
+      module: "Solution"
+      status: "proved"
+      note: "Consecutive elements of a finite subset of a linear order."
+    - source: "Theorem 3.2 (nonnegative coefficients)"
+      lean: "ConvexPfaffian.coeff_nonneg"
+      module: "Solution"
+      status: "proved"
+      note: "Integrality is part of the type."
+    - source: "Theorem 3.2 (homogeneity)"
+      lean: "ConvexPfaffian.homogeneous"
+      module: "Solution"
+      status: "proved"
+      note: "Degree n/2."
+    - source: "Theorem 3.2 (corner coefficient)"
+      lean: "ConvexPfaffian.coeff_corner"
+      module: "Solution"
+      status: "proved"
+      note: "Takes (1, n) in intervals n, equivalent to n >= 2."
+    - source: "Theorem 3.2 (all-ones matrix)"
+      lean: "ConvexPfaffian.pfaffian_all_ones"
+      module: "Solution"
+      status: "proved"
+      note: "Proved by first-row expansion."
+    - source: "Lemma 3.4 (Nonnegativity of Interval Coefficients)"
+      lean: "ConvexPfaffian.interval_coefficients_nonneg"
+      module: "Solution"
+      status: "partial"
+      note: "Omits the conjunct f(x_n - x_1) > 0; assumes only f >= 0."
+    - source: "Lemma 4.1 (Alternating Prefix Sums)"
+      lean: "ConvexPfaffian.alternating_prefix_sum_nonneg"
+      module: "Solution"
+      status: "partial"
+      note: "Real inequality only."
+    - source: "Proposition 4.2 (Endpoint Inequality)"
+      lean: "ConvexPfaffian.endpoint_inequality"
+      module: "Solution"
+      status: "partial"
+      note: "Real inequality for S = [n] only."
+    - source: "Corollary 5.3 (Albouy-Moeckel)"
+      lean: "ConvexPfaffian.albouy_moeckel_even_pos"
+      module: "Solution"
+      status: "partial"
+      note: "Ordinary even-order Pfaffian only; the conjecture is not formalized."
+    - source: "Theorem 1.2 (the rainbow is a perfect matching)"
+      lean: "ConvexPfaffian.rainbow_mem_perfectMatchings"
+      module: "Solution"
+      status: "proved"
+      note: "Supporting statement."
+    - source: "Theorem 1.2 (Optimality of the Rainbow Bound)"
+      lean: "ConvexPfaffian.non_rainbow_not_lower_bound"
+      module: "Solution"
+      status: "partial"
+      note: "Weaker: the ratio is below 1 for some f and x, not infimum 0."
+
+acknowledgements: "Lean 4 and Mathlib; Claude Code (Anthropic)."
