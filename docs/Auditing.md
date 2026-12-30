@@ -24,9 +24,15 @@ the [README](../README.md).
   in `Spec.lean`. In particular none of them depends on `sorry`, which would add the axiom
   `sorryAx`.
 
-There is also no `sorry` in the proof development or in `Solution.lean` (see
-[Reproducibility](#reproducibility)); the only ones are the deliberate statement-only proofs in
-[`Challenge.lean`](../Challenge.lean).
+**Exception: stage M8.** The bordered Pfaffians, the two-form identities and the Albouy–Moeckel
+statements have passed only their statement gate. Their proofs in `Bordered.lean`,
+`ExteriorPfaffian.lean` and `AlbouyMoeckel.lean` contain `sorry`, their axiom guards in `Spec.lean`
+are commented out, and a build certifies only that these statements compile. They are marked
+"Statement only" in [PaperCorrespondence.md](PaperCorrespondence.md).
+
+There is no other `sorry` in the proof development, and none in `Solution.lean` (see
+[Reproducibility](#reproducibility)); [`Challenge.lean`](../Challenge.lean) has deliberate
+statement-only proofs.
 
 A build does **not** certify:
 
@@ -81,14 +87,16 @@ build fails.
 
 Each project definition used in a statement is pinned by a `#guard_msgs in #print` of its current
 form: `edges`, `perfectMatchings`, `crossings`, `pfaffian`, `skewExtension`, `intervals`, `pad`,
-`alpha`, `additiveClass`, `intervalMatrix`, `intervalPfaffian`, `kernel` and `rainbow`. Changing
-any of them changes the printed form and fails the build.
+`alpha`, `additiveClass`, `intervalMatrix`, `intervalPfaffian`, `kernel` and `rainbow`; and, for
+stage M8, `prefixSum`, `singleBorder`, `doubleBorder`, `twoForm`, `topForm`, `topCoeff`,
+`borderMatrix`, `doubleBorderMatrix`, `amForm`, `amL`, `amK`, `amKxL`, `amKL`, `amKx`, `newtonPhi`,
+`AMNonsingular` and `amConfig`. Changing any of them changes the printed form and fails the build.
 
 ### Axiom guards
 
 Each theorem has a `#guard_msgs in #print axioms` guard expecting exactly
 `[propext, Classical.choice, Quot.sound]`. The guards of a stage were enabled at that stage's
-proof gate; all are enabled now. Since `#print axioms` collects axioms transitively, the guards
+proof gate; all are enabled now except those of stage M8. Since `#print axioms` collects axioms transitively, the guards
 also cover every internal lemma a guarded theorem uses.
 
 ### Non-vacuity examples
@@ -109,8 +117,8 @@ is described in [PaperCorrespondence.md](PaperCorrespondence.md).
 
 Internal lemmas and definitions are not restated or pinned. Their axioms are covered through the
 guarded theorems that use them, but to know what they state a reader must read the source. This
-matters for the partial formalization of the Alternating Prefix Sums lemma, which is stated with
-the internal definition `prefixSum` (see
+matters for the partial formalization of the Alternating Prefix Sums lemma, the internal lemma
+`prefixSum_nonneg` (its definition `prefixSum` is pinned since stage M8; see
 [Alternating Prefix Sums](PaperCorrespondence.md#alternating-prefix-sums)).
 
 ## Checking the Pfaffian definition
@@ -204,7 +212,8 @@ runs `leanprover/lean-action` on every push and pull request, and on manual disp
 
 **Further checks.**
 
-- No `sorry`: `grep -rnw sorry PfaffianLean/` finds no occurrence.
+- `sorry`: `grep -rnw sorry PfaffianLean/` finds occurrences only in the three stage-M8 files
+  `Bordered.lean`, `ExteriorPfaffian.lean` and `AlbouyMoeckel.lean`.
 - Axioms of any declaration, including internal lemmas not guarded in `Spec.lean`: put
   `import PfaffianLean` and `#print axioms <name>` in a file outside the source tree and run
   `lake env lean <file>`.
@@ -213,7 +222,11 @@ runs `leanprover/lean-action` on every push and pull request, and on manual disp
 
 - the `n = 2` and `n = 4` formulas;
 - the value `418` for the skew matrix with `A_ij = 10i + j` for `i < j`, evaluated by `#guard`;
-- `Pf(𝒯_n) = 1` at `n = 2, 4, 6`.
+- `Pf(𝒯_n) = 1` at `n = 2, 4, 6`;
+- bordered Pfaffians with one border (`n = 1, 3`) and two borders (`n = 2`);
+- the two-form identities at `n = 2` (no border), `n = 3` (one border) and `n = 2` (two borders,
+  with the minus sign), proved without the general theorems;
+- `K_2`, `K_2^{xL}`, `K_1^L`, `K_0` and `K_0^{xL}` in closed form, and `K_2(0, 2) = −1/4`.
 
 The `F_4` expansion (`intervalPfaffian_four`) is checked in
 [`PfaffianLean/CoeffPositivity.lean`](../PfaffianLean/CoeffPositivity.lean) and restated in

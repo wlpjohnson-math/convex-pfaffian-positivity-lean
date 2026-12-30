@@ -23,11 +23,15 @@ on, and records exactly which results of the paper are checked and in what form.
 - **Partially formalized:** the Alternating Prefix Sums lemma and the Endpoint Inequality (real
   inequalities only, not their coefficientwise forms), the Optimality theorem (Lean proves a
   weaker statement), and the Albouy–Moeckel corollary (only the ordinary even-order Pfaffian).
-- **Not formalized:** the singly and doubly bordered Pfaffian corollaries and the Albouy–Moeckel
-  normalizations. **The Albouy–Moeckel conjecture itself is not formalized.**
+- **Statement only (proofs are `sorry`):** the singly and doubly bordered Pfaffian corollaries, the
+  Albouy–Moeckel normalizations, and the Albouy–Moeckel conjecture. **The conjecture is stated in
+  Lean, but its proof is not yet formalized.**
 
-There is no `sorry` outside the statement file `Challenge.lean` (see [Palomar](#palomar)), and every result in [`PfaffianLean/Spec.lean`](PfaffianLean/Spec.lean)
-depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`.
+The files `Bordered.lean`, `ExteriorPfaffian.lean` and `AlbouyMoeckel.lean` contain `sorry`, as does
+the statement file `Challenge.lean` (see [Palomar](#palomar)); no other file does. Every result in
+[`PfaffianLean/Spec.lean`](PfaffianLean/Spec.lean) with an enabled axiom guard depends only on the
+axioms `propext`, `Classical.choice` and `Quot.sound`. The guards of the last stage (M8) are not
+enabled yet.
 
 ## Main theorem
 
@@ -69,8 +73,9 @@ Numbers refer to the current manuscript draft and may change; the
 | Rainbow Bound (Theorem 1.1) | Formalized | `additive_rainbow_bound`, `convex_rainbow_bound` |
 | Alternating Prefix Sums (Lemma 4.1) | Partial: the real inequality `Z_q(A) ≥ 0` only | `prefixSum_nonneg` |
 | Endpoint Inequality (Proposition 4.2) | Partial: the real inequality for `S = [n]` only | `outer_pair_bound` |
-| Singly and Doubly Bordered Pfaffians (Corollaries 5.1, 5.2) | Not formalized | — |
-| Albouy–Moeckel (Corollary 5.3) | Partial: the ordinary even-order Pfaffian only | `albouy_moeckel_pos` |
+| Singly and Doubly Bordered Pfaffians (Corollaries 5.1, 5.2) | Statement only | `convex_single_border_bound`, `convex_double_border_bound` |
+| Albouy–Moeckel (Corollary 5.3) | Partial: the ordinary even-order Pfaffian; the rest is Statement only | `albouy_moeckel_pos`; `albouy_moeckel_of_strictMono` |
+| The Albouy–Moeckel conjecture | Statement only | `albouy_moeckel_conjecture` |
 | Optimality of the Rainbow Bound (Theorem 1.2) | Partial: a weaker conclusion, by a different construction | `exists_pfaffian_lt_prod_of_ne_rainbow` |
 | Affine Kernel Pfaffian, Constant Outer Layer (Lemmas 6.1, 6.2) | Not formalized | — |
 
@@ -80,7 +85,8 @@ Two partial results deserve emphasis:
   infimum of `Pf A_f(x) / ∏_M f(x_j − x_i)` over `f` and `x` is `0`. Lean proves only that the
   ratio is `< 1` for some `f` and `x`: the product over `M` is not a universal lower bound.
 - **Albouy–Moeckel.** `albouy_moeckel_pos` proves `Pf A_f(x) > 0` for `f(r) = r^{−2}`. The
-  bordered Pfaffians and the relation to Albouy and Moeckel's normalization are not formalized.
+  bordered Pfaffians and the relation to Albouy and Moeckel's normalization are stated, but not yet
+  with proofs.
 
 The full table, result-by-result explanations, exact statements and the Lean lemmas that are not
 results of the paper are in [docs/PaperCorrespondence.md](docs/PaperCorrespondence.md).
@@ -91,7 +97,8 @@ Comparing a Lean statement with the paper requires the following translations:
 
 - **Families indexed by `ℕ`, not `n × n` matrices.** Matrices have type `Matrix ℕ ℕ R`, points are
   sequences `x : ℕ → ℝ` required to be strictly increasing on `Icc 1 n` only, and `f : ℝ → ℝ` has
-  every hypothesis restricted to `Set.Ioi 0`. Nothing uses `Fin n`.
+  every hypothesis restricted to `Set.Ioi 0`. Only `ExteriorPfaffian.lean` and
+  `AlbouyMoeckel.lean` use `Fin n`.
 - **Finite index sets.** `pfaffian S A` is defined for any finite set `S` in a linear order and is
   the Pfaffian of the principal submatrix on `S`, in increasing order. `[n]` is `Icc 1 n`, and the
   paper's `Pf(A(S))` is `pfaffian S A`.
@@ -111,8 +118,8 @@ Details, including padding, signs, and a terminology table, are in
 
 [`PfaffianLean/Spec.lean`](PfaffianLean/Spec.lean) lets a reader check the statements without
 reading any proof. It restates every reviewed statement as a `spec_<name>` theorem, pins every
-definition those statements use with a `#print` guard, guards every theorem's axioms, and shows by
-examples that the hypotheses of `convex_lower_bound` are satisfiable. It is imported by the root
+definition those statements use with a `#print` guard, guards every theorem's axioms (once its
+stage has passed its proof gate), and shows by examples that the hypotheses of `convex_lower_bound` are satisfiable. It is imported by the root
 module, so `lake build` fails if any statement, definition or axiom list changes.
 
 `Spec.lean` certifies what the Lean theorems say, not how they relate to the paper; that relation
@@ -158,6 +165,9 @@ CI builds the project on every push and pull request. Sanity tests are in
 | `PfaffianLean/PowerKernels.lean` | Power kernels `r^(−p)` and the case `p = 2` |
 | `PfaffianLean/Rainbow.lean` | Real forms of Alternating Prefix Sums and the Endpoint Inequality; Rainbow Bound |
 | `PfaffianLean/Sharpness.lean` | The rainbow matching; weak form of the Optimality theorem |
+| `PfaffianLean/Bordered.lean` | Singly and doubly bordered Pfaffians (Statement only) |
+| `PfaffianLean/ExteriorPfaffian.lean` | Coefficient of the top form; powers of two-forms as Pfaffians (the latter Statement only) |
+| `PfaffianLean/AlbouyMoeckel.lean` | The Albouy–Moeckel functions, their normalizations and the conjecture (Statement only) |
 | `PfaffianLean/Spec.lean` | Frozen statements, definition guards, axiom guards and non-vacuity examples |
 | `docs/PaperCorrespondence.md` | Theorem-by-theorem correspondence with the manuscript |
 | `docs/Auditing.md` | Provenance, `Spec.lean`, trusted base, signed commits, reproducibility |
