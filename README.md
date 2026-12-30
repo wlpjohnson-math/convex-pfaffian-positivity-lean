@@ -132,8 +132,8 @@ bordered Pfaffians, the two-form identities and the Albouy–Moeckel conjecture.
 [`Solution.lean`](Solution.lean) proves the same declarations (namespace `ConvexPfaffian`) from
 this library. [`comparator.json`](comparator.json) lists the compared theorems and permitted axioms,
 and [`formalization.yaml`](formalization.yaml) records scope and provenance. These files were
-prepared with Claude Sonnet 5.6. The statement review by the author described below predates
-them; the M8 statements have not yet had that review.
+prepared with Claude Sonnet 5.6, and the author has reviewed the statements in them against the
+paper.
 
 ## Building
 
@@ -178,7 +178,8 @@ the stages before M8, from a written excerpt of an early draft of the paper's pr
 reviewed their definitions and theorem statements, frozen in `Spec.lean`, against the paper before
 the proofs were written. For stage M8 (bordered Pfaffians, two-form identities, Albouy–Moeckel),
 Claude Opus 5.6 wrote the statements and Claude Sonnet 5.6 the proofs, with the gates reviewed by
-a coordinating Claude Opus 5.5 agent; the author has not yet reviewed these statements. Proofs are
+a coordinating Claude Opus 5.5 agent; the author then reviewed these statements against the paper
+and Albouy and Moeckel's article. Proofs are
 checked by Lean. Internal helper lemmas were not part of any statement review. See
 [How this formalization was produced](docs/Auditing.md#how-this-formalization-was-produced).
 

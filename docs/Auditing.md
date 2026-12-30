@@ -55,7 +55,8 @@ Stage M8 (the bordered Pfaffians, the two-form identities and the Albouy–Moeck
 produced differently. Its statements were written by Claude Opus 5.6 and its proofs by Claude
 Sonnet 5.6, in Claude Code, from the posted version of the paper and Albouy and Moeckel's
 article. A coordinating Claude Opus 5.5 agent reviewed the statement gate before the proofs were
-written. The author has not yet reviewed the M8 statements in `Spec.lean`.
+written. The author then reviewed the M8 definitions and statements in `Spec.lean`, together with
+the restatements in `Challenge.lean`, against the paper and Albouy and Moeckel's article.
 
 Two arguments were devised during formalization rather than taken from the draft: the proof that
 the prefix sums of the bordered-Pfaffian cofactors are nonnegative (`prefixSum_nonneg` in

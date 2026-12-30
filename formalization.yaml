@@ -97,8 +97,8 @@ automation:
   notes: >-
     The Lean code was written by AI agents. For the stages before M8, the author reviewed the
     definitions and theorem statements frozen in PfaffianLean/Spec.lean against the paper before
-    their proofs were written. The stage M8 statements were gate-reviewed by an AI agent and have
-    not yet had the author's review. Proofs are checked by Lean. Internal helper lemmas were not
+    their proofs were written. The stage M8 statements were gate-reviewed by an AI agent before
+    their proofs were written, and the author reviewed them afterwards. Proofs are checked by Lean. Internal helper lemmas were not
     part of any statement review.
 
 fidelity:
@@ -125,12 +125,12 @@ review:
   reviewers:
     - "William Johnson"
   notes: >-
-    The author reviewed the statements and definitions of the stages before M8 in
-    PfaffianLean/Spec.lean against the paper. The stage M8 statements and definitions in
-    Spec.lean and Challenge.lean (bordered Pfaffians, two-form identities, Albouy-Moeckel) have
-    not yet had the author's review. Neither have the other restatements in Challenge.lean, nor
-    the statement of the alternating prefix sum inequality with its definition prefixSum (pinned
-    in Spec.lean only since M8). No independent peer review of the formalization.
+    The author reviewed all definitions and statements in PfaffianLean/Spec.lean and
+    Challenge.lean against the paper and, for stage M8 (bordered Pfaffians, two-form identities,
+    Albouy-Moeckel), against Albouy and Moeckel's article. This includes the statement of the
+    alternating prefix sum inequality and its definition prefixSum. For the stages before M8 the
+    review preceded the proofs; for M8 it followed an AI gate review and the proofs. No
+    independent peer review of the formalization.
 
 alignment:
   namespace: "ConvexPfaffian"
